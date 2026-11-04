@@ -9,12 +9,14 @@ website:
       - href: index.qmd
         text: Home
       - about.qmd
+      - posts.qmd
       - href: resources.qmd
         text: Resources
 
 format:
   html:
     theme: styles.scss
+    mainfont: Inter
     toc: true
     page-layout: full
 

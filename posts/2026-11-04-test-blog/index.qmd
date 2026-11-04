@@ -1,0 +1,28 @@
+---
+title: "My first blog post! :)"
+description: "A short description that appears on the listing page"
+date: 11-04-2026
+categories: [Quarto, R, MEDS, Geospatial]
+bibliography: references.bib
+citation:
+    url: https://farahjstack.github.io/posts/2026-11-04-test-blog/
+image: xlarge_2023_Esc_Calo_Poppy_Reserve_02_5a2c9afa00.JPG
+draft: false
+---
+
+Here is where your blog post content begins
+
+### Method 1 to add footnote
+
+I am going to insert a footnore here[^1]. 
+
+[^1]: Here is the associated footnote text.
+
+### Method 2 - Inline
+I am going to insert and inline footnote here^[Here is my inline footnote].
+
+```{r}
+1+1
+```
+
+This was explored in previous work [@csik2021].
