@@ -3,7 +3,7 @@ title: "Where Could Shellfish Farms Grow on the U.S. West Coast?"
 description: "Mapping suitable marine aquaculture habitat for oysters and Pacific calico scallops across West Coast Exclsuive Economic Zones using sea surface temperature and bathymetry in R"
 author: Farah Stack
 affilation: MEDS, Bren School of Environmental Science & Management, UC Santa Barbara
-date: 12-02-2026
+date: 11-26-2026
 categories: [Quarto, R, MEDS, Geospatial]
 bibliography: references.bib
 citation:
