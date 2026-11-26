@@ -1,5 +1,8 @@
 ---
 title: "About"
 ---
+This website is where I share my work as an environmental data scientist in training, from geospatial analyses and statistical modeling to writing on environmental justice and climate policy. Most posts grew out of projects in the Bren School's Master of Environmental Data Science program, and each one walks through the data, code, and reasoning behind the analysis.
 
-About this site. Happy November!
+The design is a small love letter to home. The color palette draws from the Santa Barbara coastline: deep Pacific blues, clear coastal skies, sea foam, and the greens of our kelp forests and foothills. The kelp forest on the home page is a nod to the giant kelp just offshore, one of the most productive ecosystems on Earth and a reminder of what's at stake in the work I care about.
+
+This site is built with [Quarto](https://quarto.org) and R, written in Positron, and hosted on [GitHub Pages](https://pages.github.com). You can find the source code on [my GitHub](https://github.com/farahjstack).

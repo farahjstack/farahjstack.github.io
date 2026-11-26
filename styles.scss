@@ -4,27 +4,40 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 
-// Colors (define your palette)
-$black-forest: #134611;
-$india-green: #3E8914;
-$medium-jungle: #96E072;
-$light-green: #96E072;
-$frosted-mint: #E8FCCF;
+// Colors: Santa Barbara Coast Palette
+$pacific-deep: #0B3C5D;   // deep Pacific / Channel water
+$channel-blue: #1D6FA3;   // midday ocean blue
+$sky-blue: #9FD3E6;       // clear coastal sky
+$sea-foam: #E6F4F1;       // sea foam / marine layer
+$kelp-green: #2F6B4F;     // kelp forest green
+$coastal-sage: #8FAE8B;   // sage of the Santa Ynez foothills
+$sandstone: #EFE4CF;      // beach sand / sandstone
 
 
 // Assign to Quarto Sass variables
-$navbar-bg: $black-forest; // navbar background
-$navbar-fg: $light-green; // navbar text/icons
-$navbar-hl: $frosted-mint; // navbar hover highlight
-$body-bg: $india-green; // page background
-$body-color: $frosted-mint; //page text
-$footer-bg: $frosted-mint; // footer background
-$link-color: $light-green; //hyperlinks
-$code-bg: $frosted-mint; // inline code background
+$navbar-bg: $pacific-deep;     // navbar background
+$navbar-fg: $sky-blue;         // navbar text/icons
+$navbar-hl: $sea-foam;         // navbar hover highlight
+$body-bg: $sea-foam;           // page background
+$body-color: $pacific-deep;    // page text
+$headings-color: $kelp-green;  // headings
+$footer-bg: $kelp-green;       // footer background
+$footer-fg: $sea-foam;         // footer text
+$link-color: $channel-blue;    // hyperlinks
+$code-bg: $sandstone;          // inline code background
 
 
 /*-- scss:rules --*/
-b1, h2 {
+h1, h2 {
     letter-spacing: 5px;
     font-weight: 800;
+}
+
+h2 {
+    border-bottom: 2px solid $coastal-sage;
+    padding-bottom: 0.3rem;
+}
+
+a:hover {
+    color: $kelp-green;
 }

@@ -1,10 +1,10 @@
 ---
 title: "Farah Stack"
-image: "media/headshot.avif"
+image: "media/DSC03689.JPG"
 toc: false
 about:
     template: jolla
-    image-shape: rounded
+    image-shape: round
     image-width: 17em
     links:
         - text: LinkedIn
@@ -16,7 +16,51 @@ about:
         - text: Email
           href: mailto:farahjstack@gmail.com
 ---
+```{=html}
+<style>
+  /* Kelp GIF as the page background */
+  html {
+    background: #0b3c5d url("assets/kelp.gif") center / cover no-repeat fixed;
+  }
+  body { background: transparent !important; }
 
-Hi there! I'm Farah Stack, a climate justice advocate and environmental data scientist in training at the Bren School at UC Santa Barbara.
+  /* White text, with a soft shadow so it reads over the kelp */
+  .quarto-about-jolla h1,
+  .quarto-about-jolla h2,
+  .quarto-about-jolla p,
+  main.content p {
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  }
+
+  /* LinkedIn / GitHub / Email buttons in white */
+  .quarto-about-jolla .about-link {
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  }
+  .quarto-about-jolla .about-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Other links in light sky blue */
+  main.content p a {
+    color: #9FD3E6;
+  }
+
+  /* Circular profile photo, cropped to center on Farah */
+  .quarto-about-jolla img.about-image {
+    width: 17em;
+    height: 17em;
+    object-fit: cover;
+    object-position: 72% center;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+</style>
+```
+
+Hi there! My name is Farah Stack. I'm an environmental justice advocate, climate policy nerd, and environmental data scientist in training at the Bren School of Environmental Science & Management at UC Santa Barbara.
 
 I’m interested in using data to bridge science, policy, and community knowledge—advancing environmental justice, climate resilience, and a healthier planet for people and the places we love.
