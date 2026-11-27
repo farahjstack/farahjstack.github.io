@@ -14,24 +14,26 @@ draft: false
 
 ### The Question
 
-Most of the seafood Americans eat is caught or farmed somewhere else. If the United States wanted to grow more of its own seafood, where in its own waters would that actually be possible?
+Most of the seafood on American plates is caught or farmed in other countries and shipped across oceans to get here. At the same time, the United States controls one of the largest stretches of ocean in the world. That raises a simple question: if we wanted to grow more of our own seafood, where could we actually do it?
+
+Marine aquaculture, the farming of fish, shellfish, and seaweed in the ocean, is one answer. But not every patch of water will work. Each species needs a particular range of temperatures and depths to survive, so the real question is where those conditions overlap.
 
 This post asks a narrower, mappable version of that question:
 
 > **Which Exclusive Economic Zones (EEZs) on the U.S. West Coast have the most ocean area with the right temperature and depth for farming oysters and Pacific calico scallops?**
 
-To answer it, I combined five years of satellite sea surface temperature data with a global bathymetry grid, flagged every pixel that falls within each species' preferred temperature and depth range, and added up the suitable area inside each of the five West Coast EEZ regions. I wrapped the whole workflow in a single R function so the same analysis can be re-run for any species with one line of code.
+Answering this meant stacking two very different datasets: five years (2008–2012) of satellite sea surface temperature readings and a global map of ocean depth. I marked every grid cell where both fall within a species' preferred range, then totaled the suitable area in each of the five West Coast EEZ regions. The whole workflow lives in a single R function, so the analysis can be re-run for any species with just one line of code.
 
 # Why this matters
 
-**Aquaculture is one of the world's main source of seafood.**
-According to the UN Food and Agriculture Organization's most recent *State of World Fisheries and Aquaculture* report, 2022 was th first year in history that farmed production of aquatic animals (51%) overtook wild-capture fisheries, while capture fisheries have stayed roughly flat since the late 1980s (FAO, 2024). Any growth in seafood supply is going to come mostly from farming.
+**Aquaculture is the world's main source of seafood.**
+According to the UN Food and Agriculture Organization's most recent *State of World Fisheries and Aquaculture* report, farmed production of aquatic animals first overtook wild-capture fisheries in 2021. By 2024, farming supplied 53 percent of all aquatic animals, a record 103 million tonnes (FAO, 2026). Meanwhile, wild-capture fisheries have stayed roughly flat, hovering between 86 and 94 million tonnes since the late 1980s (FAO, 2026). Any growth in seafood supply is going to come mostly from farming.
 
-**Marine aquaculture can be a lower-impact source of protein.** Farmed seafood, especially shellfish, can have a smaller environmental footprint than land-based meat (Hall et al., 2011). And the space needed is surprisingly small: Gentry et al. (2017) mapped the global potential for marine aquaculture using constraints such as ship traffic, dissolved oxygen, and bottom depth, and estimated that current global seafood demand could be met using less than 0.015% of the global ocean area.
+**Marine aquaculture can be a lower-impact source of protein.** Farmed seafood can have a smaller environmental footprint than beef and pork, and shellfish like oysters stand out: they need no added feed and can even help reduce nutrient pollution (Hall et al., 2011). And the space needed is surprisingly small. Gentry et al. (2017) mapped the global potential for marine aquaculture after excluding areas limited by ship traffic, low dissolved oxygen, and depths greater than 200 meters, and estimated that the amount of seafood currently caught by all wild-capture fisheries could be farmed in less than 0.015% of the ocean's surface, an area smaller than Lake Michigan.
 
-**The U.S. has a lot of potential and very little production.** Lester et al. (2018) point out that the U.S. has some of the highest offshore aquaculture production potential in the world thanks to suitable depths, temperatures, current speeds, and port access, yet it lags far behind other countries in actual marine aquaculture output. Meanwhile, according to NOAA, roughly 75–90% of seafood consumed in the U.S. is imported (USDA ERS, 2024).
+**The U.S. has a lot of potential and very little production.** Lester et al. (2018) point out that suitable depths, temperatures, current speeds, and port access give the U.S. some of the highest offshore aquaculture production potential in the world, yet its marine aquaculture output lags far behind many other countries. The U.S. now ranks 18th worldwide in aquaculture production, after once being among the top five, and imports 70–85% of its seafood, more than half of which is farmed abroad (NOAA Fisheries, 2022).
 
-**Shellfish are already the backbone of U.S. marine aquaculture.** By value, more than 80% of U.S. marine aquaculture production is bivalve shellfish such as oysters, clams, and mussels (NOAA Fisheries, n.d.). Bivalves are filter feeders, so they don't need to be fed, and they can improve local water quality. That makes them a natural starting point for asking where farming could expand.
+**Shellfish are already the backbone of U.S. marine aquaculture.** By value, more than 80% of U.S. marine aquaculture production is bivalve shellfish such as oysters, clams, and mussels (NOAA Fisheries, 2022). Bivalves are filter feeders, so they don't need to be fed, and they can improve local water quality. That makes them a natural starting point for asking where farming could expand.
 
 Siting is one of the first hurdles for any new farm. A species can only be grown where the water is the right temperature and depth, so a first-pass suitability map is a useful way to narrow down where more detailed planning (permits, competing ocean uses, water quality, infrastructure) should focus.
 
@@ -432,15 +434,15 @@ This analysis gives a first-pass answer to where shellfish aquaculture is *physi
 
 ## References
 
-Food and Agriculture Organization of the United Nations (FAO). (2024). *The State of World Fisheries and Aquaculture 2024: Blue Transformation in action.* Rome: FAO. <https://doi.org/10.4060/cd0683en>
+Food and Agriculture Organization of the United Nations (FAO). (2026). *The State of World Fisheries and Aquaculture 2026 – Blue Transformation: Turning vision into impact.* Rome: FAO. <https://doi.org/10.4060/cd8357en>
 
-Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. (2017). Mapping the global potential for marine aquaculture. *Nature Ecology & Evolution, 1*, 1317–1324. <https://doi.org/10.1038/s41559-017-0257-9>
+Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. (2017). Mapping the global potential for marine aquaculture. *Nature Ecology & Evolution, 1*, 1317–1324. <https://pubmed.ncbi.nlm.nih.gov/29046547/>
 
-Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M., & O'Keefe, M. (2011). *Blue Frontiers: Managing the Environmental Costs of Aquaculture.* The WorldFish Center, Penang, Malaysia.
+Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M., & O'Keefe, M. (2011). *Blue Frontiers: Managing the Environmental Costs of Aquaculture.* The WorldFish Center, Penang, Malaysia. <https://worldfishcenter.org/publication/blue-frontiers-managing-environmental-costs-aquaculture-0>
 
 Lester, S. E., Gentry, R. R., Kappel, C. V., White, C., & Gaines, S. D. (2018). Opinion: Offshore aquaculture in the United States: Untapped potential in need of smart policy. *Proceedings of the National Academy of Sciences, 115*(28), 7162–7165. <https://doi.org/10.1073/pnas.1808737115>
 
-NOAA Fisheries. (n.d.). *U.S. Aquaculture.* Retrieved November 26, 2026, from <https://www.fisheries.noaa.gov/national/aquaculture/us-aquaculture>
+NOAA Fisheries. (2022). *U.S. Aquaculture.* Retrieved November 26, 2026, from <https://www.fisheries.noaa.gov/national/aquaculture/us-aquaculture>
 
 U.S. Department of Agriculture, Economic Research Service (USDA ERS). (2024). *Aquaculture.* Retrieved November 26, 2026, from <https://www.ers.usda.gov/topics/animal-products/aquaculture>
 
@@ -456,4 +458,4 @@ U.S. Department of Agriculture, Economic Research Service (USDA ERS). (2024). *A
 
 ## Acknowledgements
 
-This post builds on an assignment from EDS 223: Geospatial Analysis & Remote Sensing in the Master of Environmental Data Science program at the Bren School, UC Santa Barbara (<https://eds-223-geospatial.github.io/>). The full code is available in my GitHub repository: [https://github.com/farahjstack/Aquaculture-Analysis.git].
+The full code for this project is available in my GitHub repository: [https://github.com/farahjstack/Aquaculture-Analysis.git].

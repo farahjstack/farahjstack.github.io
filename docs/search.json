@@ -4,7 +4,7 @@
     "href": "resources.html",
     "title": "All my favorite resources!",
     "section": "",
-    "text": "Write a description here!"
+    "text": "Coming soon!"
   },
   {
     "objectID": "about.html",
@@ -18,7 +18,7 @@
     "href": "posts/2026-11-26-aquaculture-analysis-blog/index.html",
     "title": "Where Could Shellfish Farms Grow on the U.S. West Coast?",
     "section": "",
-    "text": "Most of the seafood Americans eat is caught or farmed somewhere else. If the United States wanted to grow more of its own seafood, where in its own waters would that actually be possible?\nThis post asks a narrower, mappable version of that question:\n\nWhich Exclusive Economic Zones (EEZs) on the U.S. West Coast have the most ocean area with the right temperature and depth for farming oysters and Pacific calico scallops?\n\nTo answer it, I combined five years of satellite sea surface temperature data with a global bathymetry grid, flagged every pixel that falls within each species’ preferred temperature and depth range, and added up the suitable area inside each of the five West Coast EEZ regions. I wrapped the whole workflow in a single R function so the same analysis can be re-run for any species with one line of code."
+    "text": "Most of the seafood on American plates is caught or farmed in other countries and shipped across oceans to get here. At the same time, the United States controls one of the largest stretches of ocean in the world. That raises a simple question: if we wanted to grow more of our own seafood, where could we actually do it?\nMarine aquaculture, the farming of fish, shellfish, and seaweed in the ocean, is one answer. But not every patch of water will work. Each species needs a particular range of temperatures and depths to survive, so the real question is where those conditions overlap.\nThis post asks a narrower, mappable version of that question:\n\nWhich Exclusive Economic Zones (EEZs) on the U.S. West Coast have the most ocean area with the right temperature and depth for farming oysters and Pacific calico scallops?\n\nAnswering this meant stacking two very different datasets: five years (2008–2012) of satellite sea surface temperature readings and a global map of ocean depth. I marked every grid cell where both fall within a species’ preferred range, then totaled the suitable area in each of the five West Coast EEZ regions. The whole workflow lives in a single R function, so the analysis can be re-run for any species with just one line of code."
   },
   {
     "objectID": "posts/2026-11-26-aquaculture-analysis-blog/index.html#the-species",
@@ -60,7 +60,7 @@
     "href": "posts/2026-11-26-aquaculture-analysis-blog/index.html#references",
     "title": "Where Could Shellfish Farms Grow on the U.S. West Coast?",
     "section": "References",
-    "text": "References\nFood and Agriculture Organization of the United Nations (FAO). (2024). The State of World Fisheries and Aquaculture 2024: Blue Transformation in action. Rome: FAO. https://doi.org/10.4060/cd0683en\nGentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. (2017). Mapping the global potential for marine aquaculture. Nature Ecology & Evolution, 1, 1317–1324. https://doi.org/10.1038/s41559-017-0257-9\nHall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M., & O’Keefe, M. (2011). Blue Frontiers: Managing the Environmental Costs of Aquaculture. The WorldFish Center, Penang, Malaysia.\nLester, S. E., Gentry, R. R., Kappel, C. V., White, C., & Gaines, S. D. (2018). Opinion: Offshore aquaculture in the United States: Untapped potential in need of smart policy. Proceedings of the National Academy of Sciences, 115(28), 7162–7165. https://doi.org/10.1073/pnas.1808737115\nNOAA Fisheries. (n.d.). U.S. Aquaculture. Retrieved November 26, 2026, from https://www.fisheries.noaa.gov/national/aquaculture/us-aquaculture\nU.S. Department of Agriculture, Economic Research Service (USDA ERS). (2024). Aquaculture. Retrieved November 26, 2026, from https://www.ers.usda.gov/topics/animal-products/aquaculture"
+    "text": "References\nFood and Agriculture Organization of the United Nations (FAO). (2026). The State of World Fisheries and Aquaculture 2026 – Blue Transformation: Turning vision into impact. Rome: FAO. https://doi.org/10.4060/cd8357en\nGentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. (2017). Mapping the global potential for marine aquaculture. Nature Ecology & Evolution, 1, 1317–1324. https://pubmed.ncbi.nlm.nih.gov/29046547/\nHall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M., & O’Keefe, M. (2011). Blue Frontiers: Managing the Environmental Costs of Aquaculture. The WorldFish Center, Penang, Malaysia. https://worldfishcenter.org/publication/blue-frontiers-managing-environmental-costs-aquaculture-0\nLester, S. E., Gentry, R. R., Kappel, C. V., White, C., & Gaines, S. D. (2018). Opinion: Offshore aquaculture in the United States: Untapped potential in need of smart policy. Proceedings of the National Academy of Sciences, 115(28), 7162–7165. https://doi.org/10.1073/pnas.1808737115\nNOAA Fisheries. (2022). U.S. Aquaculture. Retrieved November 26, 2026, from https://www.fisheries.noaa.gov/national/aquaculture/us-aquaculture\nU.S. Department of Agriculture, Economic Research Service (USDA ERS). (2024). Aquaculture. Retrieved November 26, 2026, from https://www.ers.usda.gov/topics/animal-products/aquaculture"
   },
   {
     "objectID": "posts/2026-11-26-aquaculture-analysis-blog/index.html#data-citations",
@@ -88,6 +88,6 @@
     "href": "posts.html",
     "title": "Blog",
     "section": "",
-    "text": "Where Could Shellfish Farms Grow on the U.S. West Coast?\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nMapping suitable marine aquaculture habitat for oysters and Pacific calico scallops across West Coast Exclsuive Economic Zones using sea surface temperature and bathymetry…\n\n\n\nFarah Stack\n\n\nDec 2, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "Where Could Shellfish Farms Grow on the U.S. West Coast?\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nMapping suitable marine aquaculture habitat for oysters and Pacific calico scallops across West Coast Exclsuive Economic Zones using sea surface temperature and bathymetry…\n\n\n\nFarah Stack\n\n\nNov 26, 2026\n\n\n\n\n\n\nNo matching items"
   }
 ]

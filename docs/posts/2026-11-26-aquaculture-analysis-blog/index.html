@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Farah Stack">
-<meta name="dcterms.date" content="2026-12-02">
+<meta name="dcterms.date" content="2026-11-26">
 <meta name="description" content="Mapping suitable marine aquaculture habitat for oysters and Pacific calico scallops across West Coast Exclsuive Economic Zones using sea surface temperature and bathymetry in R">
 
 <title>Where Could Shellfish Farms Grow on the U.S. West Coast? – Farah Stack</title>
@@ -187,7 +187,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">December 2, 2026</p>
+        <p class="date">November 26, 2026</p>
       </div>
     </div>
     
@@ -242,19 +242,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="the-question" class="level3">
 <h3 class="anchored" data-anchor-id="the-question">The Question</h3>
-<p>Most of the seafood Americans eat is caught or farmed somewhere else. If the United States wanted to grow more of its own seafood, where in its own waters would that actually be possible?</p>
+<p>Most of the seafood on American plates is caught or farmed in other countries and shipped across oceans to get here. At the same time, the United States controls one of the largest stretches of ocean in the world. That raises a simple question: if we wanted to grow more of our own seafood, where could we actually do it?</p>
+<p>Marine aquaculture, the farming of fish, shellfish, and seaweed in the ocean, is one answer. But not every patch of water will work. Each species needs a particular range of temperatures and depths to survive, so the real question is where those conditions overlap.</p>
 <p>This post asks a narrower, mappable version of that question:</p>
 <blockquote class="blockquote">
 <p><strong>Which Exclusive Economic Zones (EEZs) on the U.S. West Coast have the most ocean area with the right temperature and depth for farming oysters and Pacific calico scallops?</strong></p>
 </blockquote>
-<p>To answer it, I combined five years of satellite sea surface temperature data with a global bathymetry grid, flagged every pixel that falls within each species’ preferred temperature and depth range, and added up the suitable area inside each of the five West Coast EEZ regions. I wrapped the whole workflow in a single R function so the same analysis can be re-run for any species with one line of code.</p>
+<p>Answering this meant stacking two very different datasets: five years (2008–2012) of satellite sea surface temperature readings and a global map of ocean depth. I marked every grid cell where both fall within a species’ preferred range, then totaled the suitable area in each of the five West Coast EEZ regions. The whole workflow lives in a single R function, so the analysis can be re-run for any species with just one line of code.</p>
 </section>
 <section id="why-this-matters" class="level1">
 <h1>Why this matters</h1>
-<p><strong>Aquaculture is one of the world’s main source of seafood.</strong> According to the UN Food and Agriculture Organization’s most recent <em>State of World Fisheries and Aquaculture</em> report, 2022 was th first year in history that farmed production of aquatic animals (51%) overtook wild-capture fisheries, while capture fisheries have stayed roughly flat since the late 1980s (FAO, 2024). Any growth in seafood supply is going to come mostly from farming.</p>
+<p><strong>Aquaculture is the world’s main source of seafood.</strong> According to the UN Food and Agriculture Organization’s most recent <em>State of World Fisheries and Aquaculture</em> report, farmed production of aquatic animals first overtook wild-capture fisheries in 2021. By 2024, farming supplied 53 percent of all aquatic animals, a record 103 million tonnes (FAO, 2026). Meanwhile, wild-capture fisheries have stayed roughly flat, hovering between 86 and 94 million tonnes since the late 1980s (FAO, 2026). Any growth in seafood supply is going to come mostly from farming.</p>
 <p><strong>Marine aquaculture can be a lower-impact source of protein.</strong> Farmed seafood, especially shellfish, can have a smaller environmental footprint than land-based meat (Hall et al., 2011). And the space needed is surprisingly small: Gentry et al.&nbsp;(2017) mapped the global potential for marine aquaculture using constraints such as ship traffic, dissolved oxygen, and bottom depth, and estimated that current global seafood demand could be met using less than 0.015% of the global ocean area.</p>
 <p><strong>The U.S. has a lot of potential and very little production.</strong> Lester et al.&nbsp;(2018) point out that the U.S. has some of the highest offshore aquaculture production potential in the world thanks to suitable depths, temperatures, current speeds, and port access, yet it lags far behind other countries in actual marine aquaculture output. Meanwhile, according to NOAA, roughly 75–90% of seafood consumed in the U.S. is imported (USDA ERS, 2024).</p>
-<p><strong>Shellfish are already the backbone of U.S. marine aquaculture.</strong> By value, more than 80% of U.S. marine aquaculture production is bivalve shellfish such as oysters, clams, and mussels (NOAA Fisheries, n.d.). Bivalves are filter feeders, so they don’t need to be fed, and they can improve local water quality. That makes them a natural starting point for asking where farming could expand.</p>
+<p><strong>Shellfish are already the backbone of U.S. marine aquaculture.</strong> By value, more than 80% of U.S. marine aquaculture production is bivalve shellfish such as oysters, clams, and mussels (NOAA Fisheries, 2022). Bivalves are filter feeders, so they don’t need to be fed, and they can improve local water quality. That makes them a natural starting point for asking where farming could expand.</p>
 <p>Siting is one of the first hurdles for any new farm. A species can only be grown where the water is the right temperature and depth, so a first-pass suitability map is a useful way to narrow down where more detailed planning (permits, competing ocean uses, water quality, infrastructure) should focus.</p>
 <section id="the-species" class="level2">
 <h2 class="anchored" data-anchor-id="the-species">The species</h2>
@@ -662,23 +663,23 @@ Table&nbsp;1
 </figcaption>
 <div aria-describedby="tbl-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="kypkdbfton" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#kypkdbfton table {
+<div id="hcyxhvobiv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hcyxhvobiv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#kypkdbfton thead, #kypkdbfton tbody, #kypkdbfton tfoot, #kypkdbfton tr, #kypkdbfton td, #kypkdbfton th {
+#hcyxhvobiv thead, #hcyxhvobiv tbody, #hcyxhvobiv tfoot, #hcyxhvobiv tr, #hcyxhvobiv td, #hcyxhvobiv th {
   border-style: none;
 }
 
-#kypkdbfton p {
+#hcyxhvobiv p {
   margin: 0;
   padding: 0;
 }
 
-#kypkdbfton .gt_table {
+#hcyxhvobiv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -704,12 +705,12 @@ Table&nbsp;1
   border-left-color: #D3D3D3;
 }
 
-#kypkdbfton .gt_caption {
+#hcyxhvobiv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#kypkdbfton .gt_title {
+#hcyxhvobiv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -721,7 +722,7 @@ Table&nbsp;1
   border-bottom-width: 0;
 }
 
-#kypkdbfton .gt_subtitle {
+#hcyxhvobiv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -733,7 +734,7 @@ Table&nbsp;1
   border-top-width: 0;
 }
 
-#kypkdbfton .gt_heading {
+#hcyxhvobiv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -745,13 +746,13 @@ Table&nbsp;1
   border-right-color: #D3D3D3;
 }
 
-#kypkdbfton .gt_bottom_border {
+#hcyxhvobiv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#kypkdbfton .gt_col_headings {
+#hcyxhvobiv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -766,7 +767,7 @@ Table&nbsp;1
   border-right-color: #D3D3D3;
 }
 
-#kypkdbfton .gt_col_heading {
+#hcyxhvobiv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -786,7 +787,7 @@ Table&nbsp;1
   overflow-x: hidden;
 }
 
-#kypkdbfton .gt_column_spanner_outer {
+#hcyxhvobiv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -798,15 +799,15 @@ Table&nbsp;1
   padding-right: 4px;
 }
 
-#kypkdbfton .gt_column_spanner_outer:first-child {
+#hcyxhvobiv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#kypkdbfton .gt_column_spanner_outer:last-child {
+#hcyxhvobiv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#kypkdbfton .gt_column_spanner {
+#hcyxhvobiv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -818,11 +819,11 @@ Table&nbsp;1
   width: 100%;
 }
 
-#kypkdbfton .gt_spanner_row {
+#hcyxhvobiv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#kypkdbfton .gt_group_heading {
+#hcyxhvobiv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -848,7 +849,7 @@ Table&nbsp;1
   text-align: left;
 }
 
-#kypkdbfton .gt_empty_group_heading {
+#hcyxhvobiv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -863,15 +864,15 @@ Table&nbsp;1
   vertical-align: middle;
 }
 
-#kypkdbfton .gt_from_md > :first-child {
+#hcyxhvobiv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#kypkdbfton .gt_from_md > :last-child {
+#hcyxhvobiv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#kypkdbfton .gt_row {
+#hcyxhvobiv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -890,7 +891,7 @@ Table&nbsp;1
   overflow-x: hidden;
 }
 
-#kypkdbfton .gt_stub {
+#hcyxhvobiv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -903,7 +904,7 @@ Table&nbsp;1
   padding-right: 5px;
 }
 
-#kypkdbfton .gt_stub_row_group {
+#hcyxhvobiv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -917,15 +918,15 @@ Table&nbsp;1
   vertical-align: top;
 }
 
-#kypkdbfton .gt_row_group_first td {
+#hcyxhvobiv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#kypkdbfton .gt_row_group_first th {
+#hcyxhvobiv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#kypkdbfton .gt_summary_row {
+#hcyxhvobiv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -935,16 +936,16 @@ Table&nbsp;1
   padding-right: 5px;
 }
 
-#kypkdbfton .gt_first_summary_row {
+#hcyxhvobiv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#kypkdbfton .gt_first_summary_row.thick {
+#hcyxhvobiv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#kypkdbfton .gt_last_summary_row {
+#hcyxhvobiv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -954,7 +955,7 @@ Table&nbsp;1
   border-bottom-color: #D3D3D3;
 }
 
-#kypkdbfton .gt_grand_summary_row {
+#hcyxhvobiv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -964,7 +965,7 @@ Table&nbsp;1
   padding-right: 5px;
 }
 
-#kypkdbfton .gt_first_grand_summary_row {
+#hcyxhvobiv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -974,7 +975,7 @@ Table&nbsp;1
   border-top-color: #D3D3D3;
 }
 
-#kypkdbfton .gt_last_grand_summary_row_top {
+#hcyxhvobiv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -984,11 +985,11 @@ Table&nbsp;1
   border-bottom-color: #D3D3D3;
 }
 
-#kypkdbfton .gt_striped {
+#hcyxhvobiv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#kypkdbfton .gt_table_body {
+#hcyxhvobiv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -997,7 +998,7 @@ Table&nbsp;1
   border-bottom-color: #D3D3D3;
 }
 
-#kypkdbfton .gt_footnotes {
+#hcyxhvobiv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1011,7 +1012,7 @@ Table&nbsp;1
   border-right-color: #D3D3D3;
 }
 
-#kypkdbfton .gt_footnote {
+#hcyxhvobiv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1020,7 +1021,7 @@ Table&nbsp;1
   padding-right: 5px;
 }
 
-#kypkdbfton .gt_sourcenotes {
+#hcyxhvobiv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1034,7 +1035,7 @@ Table&nbsp;1
   border-right-color: #D3D3D3;
 }
 
-#kypkdbfton .gt_sourcenote {
+#hcyxhvobiv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1042,72 +1043,72 @@ Table&nbsp;1
   padding-right: 5px;
 }
 
-#kypkdbfton .gt_left {
+#hcyxhvobiv .gt_left {
   text-align: left;
 }
 
-#kypkdbfton .gt_center {
+#hcyxhvobiv .gt_center {
   text-align: center;
 }
 
-#kypkdbfton .gt_right {
+#hcyxhvobiv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#kypkdbfton .gt_font_normal {
+#hcyxhvobiv .gt_font_normal {
   font-weight: normal;
 }
 
-#kypkdbfton .gt_font_bold {
+#hcyxhvobiv .gt_font_bold {
   font-weight: bold;
 }
 
-#kypkdbfton .gt_font_italic {
+#hcyxhvobiv .gt_font_italic {
   font-style: italic;
 }
 
-#kypkdbfton .gt_super {
+#hcyxhvobiv .gt_super {
   font-size: 65%;
 }
 
-#kypkdbfton .gt_footnote_marks {
+#hcyxhvobiv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#kypkdbfton .gt_asterisk {
+#hcyxhvobiv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#kypkdbfton .gt_indent_1 {
+#hcyxhvobiv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#kypkdbfton .gt_indent_2 {
+#hcyxhvobiv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#kypkdbfton .gt_indent_3 {
+#hcyxhvobiv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#kypkdbfton .gt_indent_4 {
+#hcyxhvobiv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#kypkdbfton .gt_indent_5 {
+#hcyxhvobiv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#kypkdbfton .katex-display {
+#hcyxhvobiv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#kypkdbfton div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#hcyxhvobiv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1238,11 +1239,11 @@ Figure&nbsp;5: Suitable habitat by EEZ region and species.
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<p>Food and Agriculture Organization of the United Nations (FAO). (2024). <em>The State of World Fisheries and Aquaculture 2024: Blue Transformation in action.</em> Rome: FAO. <a href="https://doi.org/10.4060/cd0683en" class="uri">https://doi.org/10.4060/cd0683en</a></p>
-<p>Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., &amp; Halpern, B. S. (2017). Mapping the global potential for marine aquaculture. <em>Nature Ecology &amp; Evolution, 1</em>, 1317–1324. <a href="https://doi.org/10.1038/s41559-017-0257-9" class="uri">https://doi.org/10.1038/s41559-017-0257-9</a></p>
-<p>Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M., &amp; O’Keefe, M. (2011). <em>Blue Frontiers: Managing the Environmental Costs of Aquaculture.</em> The WorldFish Center, Penang, Malaysia.</p>
+<p>Food and Agriculture Organization of the United Nations (FAO). (2026). <em>The State of World Fisheries and Aquaculture 2026 – Blue Transformation: Turning vision into impact.</em> Rome: FAO. <a href="https://doi.org/10.4060/cd8357en" class="uri">https://doi.org/10.4060/cd8357en</a></p>
+<p>Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., &amp; Halpern, B. S. (2017). Mapping the global potential for marine aquaculture. <em>Nature Ecology &amp; Evolution, 1</em>, 1317–1324. <a href="https://pubmed.ncbi.nlm.nih.gov/29046547/" class="uri">https://pubmed.ncbi.nlm.nih.gov/29046547/</a></p>
+<p>Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M., &amp; O’Keefe, M. (2011). <em>Blue Frontiers: Managing the Environmental Costs of Aquaculture.</em> The WorldFish Center, Penang, Malaysia. <a href="https://worldfishcenter.org/publication/blue-frontiers-managing-environmental-costs-aquaculture-0" class="uri">https://worldfishcenter.org/publication/blue-frontiers-managing-environmental-costs-aquaculture-0</a></p>
 <p>Lester, S. E., Gentry, R. R., Kappel, C. V., White, C., &amp; Gaines, S. D. (2018). Opinion: Offshore aquaculture in the United States: Untapped potential in need of smart policy. <em>Proceedings of the National Academy of Sciences, 115</em>(28), 7162–7165. <a href="https://doi.org/10.1073/pnas.1808737115" class="uri">https://doi.org/10.1073/pnas.1808737115</a></p>
-<p>NOAA Fisheries. (n.d.). <em>U.S. Aquaculture.</em> Retrieved November 26, 2026, from <a href="https://www.fisheries.noaa.gov/national/aquaculture/us-aquaculture" class="uri">https://www.fisheries.noaa.gov/national/aquaculture/us-aquaculture</a></p>
+<p>NOAA Fisheries. (2022). <em>U.S. Aquaculture.</em> Retrieved November 26, 2026, from <a href="https://www.fisheries.noaa.gov/national/aquaculture/us-aquaculture" class="uri">https://www.fisheries.noaa.gov/national/aquaculture/us-aquaculture</a></p>
 <p>U.S. Department of Agriculture, Economic Research Service (USDA ERS). (2024). <em>Aquaculture.</em> Retrieved November 26, 2026, from <a href="https://www.ers.usda.gov/topics/animal-products/aquaculture" class="uri">https://www.ers.usda.gov/topics/animal-products/aquaculture</a></p>
 </section>
 <section id="data-citations" class="level2">
@@ -1296,13 +1297,13 @@ Figure&nbsp;5: Suitable habitat by EEZ region and species.
   author = {Stack, Farah and Stack, Farah},
   title = {Where {Could} {Shellfish} {Farms} {Grow} on the {U.S.} {West}
     {Coast?}},
-  date = {2026-12-02},
+  date = {2026-11-26},
   url = {https://farahjstack.github.io/posts/2026-12-02-west-coast-aquaculture/},
   langid = {en}
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-stack2026" class="csl-entry quarto-appendix-citeas" role="listitem">
 Stack, Farah, and Farah Stack. 2026. <span>“Where Could Shellfish Farms
-Grow on the U.S. West Coast?”</span> December 2. <a href="https://farahjstack.github.io/posts/2026-12-02-west-coast-aquaculture/">https://farahjstack.github.io/posts/2026-12-02-west-coast-aquaculture/</a>.
+Grow on the U.S. West Coast?”</span> November 26. <a href="https://farahjstack.github.io/posts/2026-12-02-west-coast-aquaculture/">https://farahjstack.github.io/posts/2026-12-02-west-coast-aquaculture/</a>.
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
