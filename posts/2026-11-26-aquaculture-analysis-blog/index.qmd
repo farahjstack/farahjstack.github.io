@@ -10,6 +10,15 @@ citation:
     url: https://farahjstack.github.io/posts/2026-12-02-west-coast-aquaculture/
 image: scallops.jpeg
 draft: false
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
 ---
 
 ### The Question
@@ -72,7 +81,13 @@ library(here)
 library(tmap)
 library(gt)
 library(spData)
+
+
+# Silence tmap's warnings
+tmap_options(show.messages = FALSE, show.warnings = FALSE)
 ```
+
+I read the five annual SST rasters in as a single raster stack, along with the bathymetry raster and the EEZ polygons. I also pulled U.S. state outlines from the `spData` package to use as a land backdrop on the maps.
 
 ```{r}
 #| label: read-data
@@ -170,9 +185,10 @@ Here are the two inputs after processing. Water off Southern California is sever
 depth_display <- -depth_resampled
 depth_display[depth_display < 0] <- NA
 
+# Sequential yellow-orange-red scale: warmer water = darker red 
 sst_map <- tm_shape(sst_celsius) +
   tm_raster(
-    col.scale = tm_scale_continuous(values = "-brewer.rd_yl_bu"),
+    col.scale = tm_scale_continuous(values = c("#ffffcc", "#fed976", "#fd8d3c", "#e31a1c", "#800026")),
     col.legend = tm_legend(title = "Mean SST (°C)")
   ) +
   tm_shape(west_states) + tm_polygons(fill = "grey90", col = "grey60") +
@@ -195,24 +211,16 @@ tmap_arrange(sst_map, depth_map, ncol = 2)
 
 ### 3. Flag suitable pixels
 
-For each species, I **reclassified** both rasters into 1 (suitable) and 0 (not suitable) based on the species' temperature and depth ranges. Multiplying the two layers together with `lapp()` leaves a value of 1 only where *both* conditions are met (1 × 1 = 1; anything × 0 = 0). This is a simple form of map algebra that acts like a logical "AND".
-
-### 4. Add up suitable area by EEZ
-
-I rasterized the EEZ polygons onto the same grid, masked out any suitable pixels outside the EEZs, computed the area of each remaining cell in km² with `cellSize()` (which accounts for cells getting smaller toward the poles in a geographic coordinate system), and summed those areas within each EEZ using `zonal()`.
-
-### Making it reusable
-
-To make the workflow easy to repeat for other species, I wrapped steps 3 and 4 in functions. The main function, `suitable_aquaculture()`, takes a minimum and maximum temperature, a minimum and maximum depth (in positive meters below sea level), and a species name, and returns a map of EEZs colored by suitable area.
+For each species, I **reclassified** both rasters into 1 (suitable) and 0 (not suitable) based on its temperature and depth ranges, then multiplied the two layers with `lapp()` so only pixels that meet both conditions keep a value of 1. Finally, I masked out anything outside the West Coast EEZs.
 
 ```{r}
-#| label: functions
-#| code-summary: "Suitability functions"
+#| label: suitable-cells
+#| code-summary: "Step 3: find suitable pixels"
 
 # Rasterize EEZ regions once, onto the shared SST/depth grid
 eez_raster <- rasterize(eez, sst_celsius, field = "rgn_id")
 
-# --- Step 3: suitable pixels (1 = suitable, NA = not) -----------------------
+# Returns a raster where 1 = suitable and NA = not suitable
 suitable_cells <- function(sst_min, sst_max, depth_min, depth_max) {
 
   if (sst_min >= sst_max) stop("sst_min must be less than sst_max")
@@ -241,8 +249,16 @@ suitable_cells <- function(sst_min, sst_max, depth_min, depth_max) {
   suitable[suitable == 0] <- NA
   suitable
 }
+```
 
-# --- Step 4: total suitable area (km^2) per EEZ -----------------------------
+### 4. Add up suitable area by EEZ
+
+I computed the area of each suitable cell in km² with `cellSize()`, which accounts for cells getting smaller toward the poles in a geographic coordinate system, and summed those areas within each EEZ using `zonal()`. The totals are then joined back to the EEZ polygons so they can be mapped.
+
+```{r}
+#| label: suitable-area
+#| code-summary: "Step 4: total suitable area per EEZ"
+
 suitable_area_by_eez <- function(sst_min, sst_max, depth_min, depth_max) {
 
   suitable <- suitable_cells(sst_min, sst_max, depth_min, depth_max)
@@ -251,24 +267,37 @@ suitable_area_by_eez <- function(sst_min, sst_max, depth_min, depth_max) {
   suitable_area <- cellSize(suitable, unit = "km") * suitable
   names(suitable_area) <- "suitable_km2"
 
+  # Sum suitable area within each EEZ region
   area_df <- zonal(suitable_area, eez_raster, fun = "sum", na.rm = TRUE)
 
+  # Join totals back to the EEZ polygons
   eez |>
     left_join(area_df, by = "rgn_id") |>
     mutate(suitable_km2 = replace_na(suitable_km2, 0))
 }
+```
 
-# --- Main function: map of EEZs colored by suitable area -------------------
+### Making it reusable
+
+To make the workflow easy to repeat for other species, I wrapped steps 3 and 4 in functions. The main function, `suitable_aquaculture()`, takes a minimum and maximum temperature, a minimum and maximum depth (in positive meters below sea level), and a species name, and returns a map of EEZs colored by suitable area.
+
+```{r}
+#| label: functions
+#| code-summary: "Suitability functions"
+
 suitable_aquaculture <- function(sst_min, sst_max, depth_min, depth_max,
                                  species_name, legend_max = NULL) {
 
   eez_map <- suitable_area_by_eez(sst_min, sst_max, depth_min, depth_max)
 
+  # Use a fixed legend range if one is supplied, so maps can be compared
+  scale_limits <- if (is.null(legend_max)) NULL else c(0, legend_max)
+
   tm_shape(eez_map) +
     tm_polygons(
       fill = "suitable_km2",
       fill.scale = tm_scale_continuous(values = "brewer.yl_gn_bu",
-                                       limits = c(0, legend_max)),
+                                       limits = scale_limits),
       fill.legend = tm_legend(title = "Suitable area (km²)"),
       col = "grey40"
     ) +
@@ -280,6 +309,9 @@ suitable_aquaculture <- function(sst_min, sst_max, depth_min, depth_max,
     tm_compass(position = c("right", "top"))
 }
 ```
+
+## Results
+I ran the workflow once for each species, using the temperature and depth ranges described above.
 
 ```{r}
 #| label: run-species
@@ -300,7 +332,6 @@ scallop_top   <- scallop_area$rgn[which.max(scallop_area$suitable_km2)]
 fmt <- function(x) format(round(x), big.mark = ",")
 ```
 
-## Results
 
 ### Where are the suitable pixels?
 
@@ -357,6 +388,10 @@ suitable_aquaculture(sst_min = 11, sst_max = 28.5, depth_min = 0, depth_max = 18
                      species_name = "Pacific calico scallop", legend_max = shared_max)
 ```
 
+### Comparing the two species
+
+The table and bar chart below put the EEZ totals side by side.
+
 ```{r}
 #| label: tbl-area
 #| code-summary: "Summary table"
@@ -382,6 +417,8 @@ area_tbl |>
                      fmt = ~ fmt_number(., decimals = 0)) |>
   tab_source_note("Temperature: mean annual SST, 2008–2012. Depth: GEBCO bathymetry.")
 ```
+
+Central California has the most suitable oyster habitat (about 4,400 km²), while Oregon has the most suitable scallop habitat (about 10,800 km²). Extending the depth limit from 70 to 180 m roughly triples the total suitable area, but the gain is uneven: Oregon's broad continental shelf gives it nearly eight times more scallop habitat than oyster habitat, while Northern California's steep, narrow shelf keeps it last for both species. Because the Pacific calico scallop's native range ends around Central California, the large totals for Oregon and Washington likely overstate where the species could actually be farmed.
 
 ```{r}
 #| label: fig-bar
@@ -448,14 +485,16 @@ U.S. Department of Agriculture, Economic Research Service (USDA ERS). (2024). *A
 
 ## Data citations
 
-| Data | Citation | Link |
-|---|---|---|
-| Sea surface temperature | NOAA Coral Reef Watch. (2018). *NOAA Coral Reef Watch Version 3.1 Daily Global 5km Satellite Sea Surface Temperature Anomaly Product.* College Park, MD: NOAA Coral Reef Watch. Accessed November 2026. | <https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php> |
-| Bathymetry | GEBCO Compilation Group. (2022). *GEBCO_2022 Grid.* doi:10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c | <https://www.gebco.net/data_and_products/gridded_bathymetry_data/> |
-| Exclusive Economic Zones | Flanders Marine Institute. (2023). *Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12.* doi:10.14284/632 | <https://www.marineregions.org/> |
-| Species requirements | Palomares, M. L. D., & Pauly, D. (Eds.). (2025). *SeaLifeBase: Argopecten ventricosus, Pacific calico scallop.* World Wide Web electronic publication. Accessed November 2026. | <https://www.sealifebase.org/summary/47326> |
-| U.S. state boundaries | Bivand, R., Nowosad, J., & Lovelace, R. (2024). *spData: Datasets for Spatial Analysis* (R package). | <https://CRAN.R-project.org/package=spData> |
+**Sea surface temperature:** NOAA Coral Reef Watch. (2018). *NOAA Coral Reef Watch Version 3.1 Daily Global 5km Satellite Sea Surface Temperature Anomaly Product.* College Park, MD: NOAA Coral Reef Watch. Accessed November 2026. <https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php>
+
+**Bathymetry:** GEBCO Compilation Group. (2022). *GEBCO_2022 Grid.* doi:10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c. <https://www.gebco.net/data_and_products/gridded_bathymetry_data/>
+
+**Exclusive Economic Zones:** Flanders Marine Institute. (2023). *Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12.* doi:10.14284/632. <https://www.marineregions.org/>
+
+**Species requirements:** Palomares, M. L. D., & Pauly, D. (Eds.). (2025). *SeaLifeBase: Argopecten ventricosus, Pacific calico scallop.* World Wide Web electronic publication. Accessed November 2026. <https://www.sealifebase.org/summary/47326>
+
+**U.S. state boundaries:** Bivand, R., Nowosad, J., & Lovelace, R. (2024). *spData: Datasets for Spatial Analysis* (R package). <https://CRAN.R-project.org/package=spData>
 
 ## Acknowledgements
 
-The full code for this project is available in my GitHub repository: [https://github.com/farahjstack/Aquaculture-Analysis.git].
+The full code for this project is available in my [GitHub repository](https://github.com/farahjstack/Aquaculture-Analysis).
