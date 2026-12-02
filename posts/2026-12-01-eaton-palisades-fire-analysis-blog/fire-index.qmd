@@ -17,6 +17,11 @@ execute:
 jupyter: eds220-env
 ---
 
+::: {.callout-note}
+## Full analysis on GitHub
+This post walks through the key steps and results. The complete notebooks, with every data exploration step, are in my GitHub repository: <https://github.com/farahjstack/eds220-hwk4>
+:::
+
 ## About
 
 On January 7, 2025, powerful Santa Ana winds pushed two fires into some of Los Angeles County's most densely populated foothills and canyons. The Palisades Fire started that morning above Pacific Palisades and burned 23,448 acres along the Santa Monica Mountains, destroying 6,837 structures. That evening, the Eaton Fire ignited in the San Gabriel foothills above Altadena and burned 14,021 acres, destroying 9,414 structures. Together, the two fires killed 31 people and rank among the most destructive wildfires in California history (County of Los Angeles, 2025).

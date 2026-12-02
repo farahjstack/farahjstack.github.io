@@ -245,6 +245,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Full analysis on GitHub
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This post walks through the key steps and results. The complete notebooks, with every data exploration step, are in my GitHub repository: <a href="https://github.com/farahjstack/eds220-hwk4" class="uri">https://github.com/farahjstack/eds220-hwk4</a></p>
+</div>
+</div>
 <section id="about" class="level2">
 <h2 class="anchored" data-anchor-id="about">About</h2>
 <p>On January 7, 2025, powerful Santa Ana winds pushed two fires into some of Los Angeles County’s most densely populated foothills and canyons. The Palisades Fire started that morning above Pacific Palisades and burned 23,448 acres along the Santa Monica Mountains, destroying 6,837 structures. That evening, the Eaton Fire ignited in the San Gabriel foothills above Altadena and burned 14,021 acres, destroying 9,414 structures. Together, the two fires killed 31 people and rank among the most destructive wildfires in California history (County of Los Angeles, 2025).</p>
@@ -275,7 +288,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<div id="941e98a2" class="cell" data-execution_count="1">
+<div id="d2b1029c" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
@@ -295,7 +308,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> planetary_computer</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="e9e15fd6" class="cell" data-execution_count="2">
+<div id="a411e125" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fire perimeters, dissolved so each fire is a single (multi)polygon</span></span>
@@ -322,7 +335,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="restoring-the-rasters-crs">Restoring the raster’s CRS</h3>
 <p>After a fire, one of the first things everyone wants is a clear picture of its footprint. Perimeter maps outline the edge of a fire, but they don’t show what happened inside it. Satellite imagery can, if we choose the right bands. Before we can make that image, though, the Landsat data needs a small repair.</p>
 <p>The Landsat scene loads as an <code>xarray.Dataset</code> with two dimensions (<code>y</code>: 1,418 and <code>x</code>: 2,742 pixels) and one variable per band. Its <code>x</code> and <code>y</code> coordinates look like projected coordinates in meters, but <code>rioxarray</code> doesn’t recognize any CRS: <code>landsat.rio.crs</code> returns <code>None</code>. The CRS wasn’t lost entirely, though. It’s stored as well-known text (WKT) in the <code>crs_wkt</code> attribute of the <code>spatial_ref</code> variable, so we can write it back:</p>
-<div id="18ddfb9c" class="cell" data-execution_count="3">
+<div id="fc0e4045" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The CRS is stored as text in spatial_ref, so write it back to the dataset</span></span>
@@ -338,18 +351,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="true-color" class="level3">
 <h3 class="anchored" data-anchor-id="true-color">True color</h3>
 <p>A true color image maps the red, green, and blue bands to the red, green, and blue channels of the screen. The first attempt at plotting it raises a warning because some pixels in these bands are <code>NaN</code>, which <code>imshow</code> can’t draw. A quick check shows which bands are affected:</p>
-<div id="54c0d841" class="cell" data-execution_count="4">
+<div id="51d1acec" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Which bands contain NaN values?</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>{band: <span class="bu">bool</span>(landsat[band].isnull().<span class="bu">any</span>()) <span class="cf">for</span> band <span class="kw">in</span> [<span class="st">'red'</span>, <span class="st">'green'</span>, <span class="st">'blue'</span>]}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="19">
 <pre><code>{'red': False, 'green': True, 'blue': True}</code></pre>
 </div>
 </div>
 <p>Filling the <code>NaN</code> pixels with zero removes the warning without changing the rest of the image. I also use <code>robust=True</code>, which stretches the colors between the 2nd and 98th percentiles so a few very bright pixels, like clouds, don’t wash everything else out.</p>
-<div id="84c149ea" class="cell" data-execution_count="5">
+<div id="a462f368" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">5.5</span>))</span>
@@ -364,7 +377,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="fire-index_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="fire-index_files/figure-html/cell-6-output-1.png" width="763" height="446" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -374,7 +387,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="false-color" class="level3">
 <h3 class="anchored" data-anchor-id="false-color">False color</h3>
 <p>False color composites assign bands our eyes can’t see to visible colors. Here, shortwave infrared (<code>swir22</code>) is shown as red, near infrared (<code>nir08</code>) as green, and red as blue. Healthy plants reflect a lot of near infrared, so vegetation glows green. Burned ground and ash reflect more shortwave infrared and much less near infrared, so burn scars turn reddish brown (NASA Earth Observatory, 2014).</p>
-<div id="29da5108" class="cell" data-execution_count="6">
+<div id="b8c179b2" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">5.5</span>))</span>
@@ -386,7 +399,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="fire-index_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="fire-index_files/figure-html/cell-7-output-1.png" width="763" height="446" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -396,7 +409,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="mapping-the-fire-perimeters" class="level3">
 <h3 class="anchored" data-anchor-id="mapping-the-fire-perimeters">Mapping the fire perimeters</h3>
 <p>To confirm that those reddish patches are the fires, we can overlay the official perimeters. They come in a different CRS from the Landsat scene, so they need to be reprojected first.</p>
-<div id="680f56ac" class="cell" data-execution_count="7">
+<div id="a6d3960a" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">6</span>))</span>
@@ -423,7 +436,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="fire-index_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="fire-index_files/figure-html/cell-8-output-1.png" width="838" height="462" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -438,7 +451,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="finding-the-land-cover-map" class="level3">
 <h3 class="anchored" data-anchor-id="finding-the-land-cover-map">Finding the land cover map</h3>
 <p>The land cover data lives in the Microsoft Planetary Computer’s STAC catalog, so there’s nothing to download. We search the <code>io-lulc-annual-v02</code> collection with the bounding box of both fires, in latitude and longitude as the catalog expects.</p>
-<div id="51d29dd2" class="cell" data-execution_count="8">
+<div id="d97f60df" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bounding box covering both fires, in EPSG:4326 for the catalog search</span></span>
@@ -456,12 +469,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>item <span class="op">=</span> [i <span class="cf">for</span> i <span class="kw">in</span> items <span class="cf">if</span> i.properties[<span class="st">'start_datetime'</span>].startswith(<span class="st">'2023'</span>)][<span class="dv">0</span>]</span>
 <span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>item.<span class="bu">id</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="23">
 <pre><code>'11S-2023'</code></pre>
 </div>
 </div>
 <p>The item’s <code>data</code> asset is a cloud-optimized GeoTIFF of about 5 billion pixels. <code>rioxarray</code> opens it lazily, so only the pixels we clip out are actually read.</p>
-<div id="4e10e387" class="cell" data-execution_count="9">
+<div id="535de2ca" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Open the raster lazily and drop the length-1 band dimension</span></span>
@@ -482,7 +495,7 @@ No-data value: 0</code></pre>
 <section id="does-one-raster-cover-both-fires" class="level3">
 <h3 class="anchored" data-anchor-id="does-one-raster-cover-both-fires">Does one raster cover both fires?</h3>
 <p>Before clipping, it’s worth checking that this single tile covers both fires. The map below shows the raster’s footprint against California and the two perimeters.</p>
-<div id="a193bd44" class="cell" data-execution_count="10">
+<div id="d6319368" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>lulc_bbox <span class="op">=</span> gpd.GeoDataFrame(geometry<span class="op">=</span>[box(<span class="op">*</span>lulc.rio.bounds())], crs<span class="op">=</span>lulc.rio.crs)</span>
@@ -503,11 +516,11 @@ No-data value: 0</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="fire-index_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="fire-index_files/figure-html/cell-11-output-1.png" width="391" height="457" class="figure-img"></p>
 </figure>
 </div>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="25">
 <pre><code>{'Palisades': True, 'Eaton': True}</code></pre>
 </div>
 </div>
@@ -522,7 +535,7 @@ No-data value: 0</code></pre>
 <li><strong>Label</strong> the codes by merging with the <code>labels</code> data frame. Code 0 is No Data: these are the pixels outside the perimeter that <code>rio.clip()</code> masked, so they’re dropped.</li>
 <li><strong>Convert</strong> pixel counts to km² and to a percentage of all pixels inside the perimeter.</li>
 </ol>
-<div id="d71a78ba" class="cell" data-execution_count="11">
+<div id="389a86b7" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Area of one pixel in km² (10 m x 10 m = 100 m²)</span></span>
@@ -555,7 +568,7 @@ No-data value: 0</code></pre>
 <span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>results[<span class="st">'Eaton'</span>][[<span class="st">'class_label'</span>, <span class="st">'n_pixels'</span>, <span class="st">'area_km2'</span>, <span class="st">'percentage'</span>]].<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="11">
+<div class="cell-output cell-output-display" data-execution_count="26">
 <div>
 
 
@@ -618,7 +631,7 @@ No-data value: 0</code></pre>
 </div>
 </div>
 </div>
-<div id="d92515f8" class="cell" data-execution_count="12">
+<div id="852a84aa" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Values used in the text below</span></span>
@@ -634,7 +647,7 @@ No-data value: 0</code></pre>
 <section id="checking-the-result" class="level3">
 <h3 class="anchored" data-anchor-id="checking-the-result">Checking the result</h3>
 <p>If the clipping worked, the total area of the land cover pixels should be very close to the area of the perimeter itself. Both are computed in the raster’s UTM CRS. (Calculating the perimeter area in Web Mercator, the CRS the Eaton file originally came in, would overestimate it by almost 50% at this latitude.)</p>
-<div id="9242cf68" class="cell" data-execution_count="13">
+<div id="ba8e4e2c" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>area_check <span class="op">=</span> pd.DataFrame({</span>
@@ -646,7 +659,7 @@ No-data value: 0</code></pre>
 <span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>                                <span class="op">/</span> area_check[<span class="st">'perimeter_km2'</span>] <span class="op">*</span> <span class="dv">100</span>)</span>
 <span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>area_check.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="13">
+<div class="cell-output cell-output-display" data-execution_count="28">
 <div>
 
 
@@ -682,7 +695,7 @@ No-data value: 0</code></pre>
 </section>
 <section id="land-cover-maps" class="level3">
 <h3 class="anchored" data-anchor-id="land-cover-maps">Land cover maps</h3>
-<div id="4c3cbbe1" class="cell" data-execution_count="14">
+<div id="1c6c9d77" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">4.5</span>))</span>
@@ -707,7 +720,7 @@ No-data value: 0</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="fire-index_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="fire-index_files/figure-html/cell-15-output-1.png" width="1021" height="395" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -716,7 +729,7 @@ No-data value: 0</code></pre>
 </section>
 <section id="land-cover-composition" class="level3">
 <h3 class="anchored" data-anchor-id="land-cover-composition">Land cover composition</h3>
-<div id="6ff01da9" class="cell" data-execution_count="15">
+<div id="b35b77b4" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>xmax <span class="op">=</span> <span class="bu">max</span>(classes[<span class="st">'percentage'</span>].<span class="bu">max</span>() <span class="cf">for</span> classes <span class="kw">in</span> results.values()) <span class="op">*</span> <span class="fl">1.2</span></span>
@@ -741,7 +754,7 @@ No-data value: 0</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="fire-index_files/figure-html/cell-16-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="fire-index_files/figure-html/cell-16-output-1.png" width="1142" height="379" class="figure-img"></p>
 </figure>
 </div>
 </div>
