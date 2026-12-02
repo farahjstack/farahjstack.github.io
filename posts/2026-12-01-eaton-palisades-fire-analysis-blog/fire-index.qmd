@@ -4,7 +4,7 @@ description: "Using Landsat false color imagery and 10 m land cover data to see 
 author: "Farah Stack"
 date: 2026-12-02
 categories: [Python, Remote Sensing, Wildfire, Land Cover, MEDS]
-image: original.jpg.webp
+image: images.jpeg
 draft: false
 format:
   html:
@@ -21,12 +21,14 @@ jupyter: eds220-env
 
 On January 7, 2025, powerful Santa Ana winds pushed two fires into some of Los Angeles County's most densely populated foothills and canyons. The Palisades Fire started that morning above Pacific Palisades and burned 23,448 acres along the Santa Monica Mountains, destroying 6,837 structures. That evening, the Eaton Fire ignited in the San Gabriel foothills above Altadena and burned 14,021 acres, destroying 9,414 structures. Together, the two fires killed 31 people and rank among the most destructive wildfires in California history (County of Los Angeles, 2025).
 
-I worked on disaster resilience planning for the City of Malibu after the Palisades Fire, so I wanted to look at these fires from two angles that satellite data is good at:
+When the Palisades Fire broke out, I was working as an environmental sustainability analyst for the City of Malibu. The fire burned across the Santa Monica Mountains and down to the coast at Malibu's eastern end, and in the months that followed, much of my work shifted to disaster resilience planning. In that work, two questions kept coming back: *where exactly did the fire burn,* and *what was on the ground before it did?* They sound simple, but the answers shape almost everything that comes after a fire, from debris cleanup to rebuilding to planning for the next one.
+
+This post is my attempt to answer those two questions myself, with Python and free satellite data:
 
 1. **Where did the fires burn?** False color composites of Landsat 8 imagery make burn scars stand out from healthy vegetation and city streets.
 2. **What was there before they burned?** A 10 m global land cover map lets us tally how much of each fire perimeter was built area, rangeland, or trees.
 
-The two fires make a useful comparison: Palisades burned mostly through the steep wildlands of the Santa Monica Mountains, while Eaton tore into the neighborhoods of Altadena. The land cover statistics let us put numbers on that difference.
+Looking at both fires side by side is revealing. The Palisades Fire burned mostly through the steep wildlands of the Santa Monica Mountains, while the Eaton Fire tore into the neighborhoods of Altadena. The land cover statistics put numbers on that difference.
 
 ### Highlights
 
@@ -90,6 +92,8 @@ landsat = xr.open_dataset(os.path.join('data', 'landsat8-2025-02-23-palisades-ea
 ## Part 1: Seeing the burn scars with false color imagery
 
 ### Restoring the raster's CRS
+
+After a fire, one of the first things everyone wants is a clear picture of its footprint. Perimeter maps outline the edge of a fire, but they don't show what happened inside it. Satellite imagery can, if we choose the right bands. Before we can make that image, though, the Landsat data needs a small repair.
 
 The Landsat scene loads as an `xarray.Dataset` with two dimensions (`y`: 1,418 and `x`: 2,742 pixels) and one variable per band. Its `x` and `y` coordinates look like projected coordinates in meters, but `rioxarray` doesn't recognize any CRS: `landsat.rio.crs` returns `None`. The CRS wasn't lost entirely, though. It's stored as well-known text (WKT) in the `crs_wkt` attribute of the `spatial_ref` variable, so we can write it back:
 
@@ -171,9 +175,13 @@ ax.axis('off')
 plt.show()
 ```
 
-The perimeters line up closely with the reddish brown burn scars, which shows how well this band combination isolates burned land. It also reveals what the perimeters alone can't: inside each outline, patches of green remain where vegetation survived, and the edges of the scar are sharper in some places than others. In Altadena, the Eaton perimeter reaches well into the gray-green urban grid, a first hint that this fire burned through neighborhoods as well as wildland. The next part of the analysis measures that directly.
+The perimeters line up closely with the reddish brown burn scars, which shows how well this band combination isolates burned land. It also reveals what the perimeters alone can't: inside each outline, patches of green remain where vegetation survived, and the edges of the scar are sharper in some places than others. In Altadena, the Eaton perimeter reaches well into the gray-green urban grid, a first hint that this fire burned through neighborhoods as well as wildland.
+
+From a planning perspective, an image like this does a lot of work. Anyone can look at it and see the scale of a fire, without needing to know anything about spectral bands. But it still can't tell us *what* burned. The next part of the analysis answers that.
 
 ## Part 2: What was inside the fire perimeters?
+
+A burned hillside of chaparral and a burned neighborhood call for very different responses: one raises concerns about erosion and debris flows in the next storm, the other raises concerns about displaced residents, hazardous debris, and rebuilding. To tell them apart, we need to know what covered the land before the fires. For that, I used a global land cover map and calculated how much of each perimeter fell into each land cover class.
 
 ### Finding the land cover map
 
@@ -360,15 +368,15 @@ plt.show()
 
 Rangeland is the largest class in both fires, covering `{python} f"{pct('Palisades', 'Rangeland'):.0f}"`% of the Palisades perimeter and `{python} f"{pct('Eaton', 'Rangeland'):.0f}"`% of the Eaton perimeter. The two fires split apart on the next classes: built area makes up `{python} f"{pct('Eaton', 'Built area'):.1f}"`% of the Eaton perimeter but only `{python} f"{pct('Palisades', 'Built area'):.1f}"`% of the Palisades perimeter, while trees cover `{python} f"{pct('Palisades', 'Trees'):.1f}"`% of Palisades and `{python} f"{pct('Eaton', 'Trees'):.1f}"`% of Eaton.
 
-## What the numbers mean (and don't)
+## What the numbers mean
 
-**Eaton burned deep into a community.** Almost a quarter of the Eaton perimeter was built area. That means the fire wasn't confined to the wildland of the San Gabriel foothills: it burned through the wildland-urban interface and into the dense neighborhoods of Altadena. That matches the destruction figures. Eaton burned a smaller area than Palisades but destroyed more structures (9,414 vs. 6,837).
+**Eaton burned deep into a community.**  Almost a quarter of the Eaton perimeter was built area. The fire didn't stay in the wildland of the San Gabriel foothills: it burned through the wildland-urban interface and into the dense neighborhoods of Altadena. The destruction figures reflect that. Eaton burned a smaller area than Palisades but destroyed more structures (9,414 vs. 6,837). The Palisades perimeter was mostly open hillsides, but its built area sits right where people live: in Pacific Palisades and along the Malibu coast. In resilience planning, a small percentage of built area can still mean thousands of homes, so I read these percentages alongside the structure counts, never instead of them.
 
-**The map is from 2023, the fires from 2025.** The 2023 map is the closest year available, and land cover in established neighborhoods and mountain wildland doesn't change much in two years, so it's a reasonable picture of pre-fire conditions. Still, some things could have changed: new construction or demolition, vegetation clearing for fuel management, smaller fires between 2023 and 2025, and seasonal or drought-driven changes in vegetation. The model itself also makes errors, especially where classes mix within a 10 m pixel, like trees over rooftops in older neighborhoods.
+**The map is from 2023, the fires from 2025.** One of the first things I learned to check in city work is the date on a dataset, and this one matters. The land cover map is from 2023, while the fires burned in January 2025. For established neighborhoods and mountain wildland, two years is short, so the map is a reasonable picture of pre-fire conditions. Still, a lot can change in that time: new homes or demolitions, vegetation cleared for fuel management, smaller fires in between, and plants drying out or growing back with drought and wet years. The map is also a model output, and it makes mistakes where classes mix within a 10 m pixel, like tree canopy over rooftops in older neighborhoods.
 
-**"Rangeland" hides important differences.** In this 9-class version of the map, Impact Observatory merged the former *grass* and *scrub/shrub* classes into a single rangeland class. It covers open grasses, meadows, parks, lawns, golf courses, and pastures, as well as scattered shrubs on exposed soil or rock. In the Santa Monica and San Gabriel Mountains, much of this is likely chaparral and coastal sage scrub, which burn very differently from grass: shrubs carry much more fuel, burn hotter and longer, and recover over years rather than a single season. A manicured park and a slope of dense chaparral land in the same class, so this map can't tell us how much fuel was actually there.
+**"Rangeland" hides important differences.** IIn this 9-class version of the map, Impact Observatory merged the former *grass* and *scrub/shrub* classes into a single rangeland class. It covers open grasses, meadows, parks, lawns, golf courses, and pastures, as well as scattered shrubs on exposed soil or rock. In the Santa Monica and San Gabriel Mountains, much of this is likely chaparral and coastal sage scrub, which behave very differently from grass. Shrubs carry much more fuel, burn hotter and longer, and take years to recover rather than one season. After a fire, the type of vegetation that burned also affects how unstable a slope becomes in the next big storm. A manicured park and a slope of dense chaparral land in the same class, so this map can't tell us how much fuel was there or how risky a hillside is now.
 
-**Land cover is not burn severity or damage.** These statistics describe what was inside the perimeters, not what burned or how badly. To know that, we'd need other data:
+**Land cover is not burn severity or damage.** These statistics describe what was inside the perimeters, not what burned or how badly. In recovery work, those are the questions people need answered, and they take other data:
 
 - **Burn severity:** differenced Normalized Burn Ratio (dNBR) from pre- and post-fire Landsat or Sentinel-2 imagery, using the same near infrared and shortwave infrared bands as the false color image in Part 1, or published severity products like USGS Burned Area Reflectance Classification (BARC) maps.
 - **Building damage:** CAL FIRE Damage Inspection (DINS) data, which records the damage level of each inspected structure, combined with building footprints and parcel data.
@@ -376,7 +384,15 @@ Rangeland is the largest class in both fires, covering `{python} f"{pct('Palisad
 
 Pairing these with the false color image and land cover statistics would move the analysis from *where* the fires burned toward *what was lost and who was affected*.
 
-## References
+## Reflection
+
+It's easy to forget, while writing code, what these pixels represent. Every red square of built area in the Eaton perimeter was part of someone's home, school, or business in Altadena. Every patch of burned hillside above Pacific Palisades and Malibu was a view, a trail, or a backyard that someone loved. Behind the 16,251 structures destroyed are families who lost the places that held their lives, and behind the 31 deaths are people whose absence is still felt by their communities.
+
+Working on disaster resilience planning at the City of Malibu taught me that the hardest parts of recovery happen outside the data: in families deciding whether and how to rebuild, in the patience a long recovery takes, and in how much neighbors lean on each other along the way. Maps and numbers can't capture that, but they can help. Clear, careful data can show where help is needed most, make sure the hardest-hit communities aren't overlooked, and support decisions that make the next fire less devastating.
+
+Building this analysis from raw data also reminded me how many choices sit behind every number: which year of land cover to use, how to clip a raster, which CRS to measure area in, and what a class like "rangeland" really includes. Those choices are easy to miss on a finished map, and they matter, because real decisions about real places are made from them. Pairing this work with burn severity, damage, and community data would move it from *where* the fires burned toward *what was lost and who was affected*. That's where the work of recovery starts, and where data can do the most good when it is used with care for the people behind it.
+
+## Data
 
 County of Los Angeles. (2025). *Palisades and Eaton dissolved fire perimeters (2025)* [Data set]. Los Angeles County GIS Data Portal. <https://data.lacounty.gov/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about>
 

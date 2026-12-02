@@ -229,8 +229,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#land-cover-maps" id="toc-land-cover-maps" class="nav-link" data-scroll-target="#land-cover-maps">Land cover maps</a></li>
   <li><a href="#land-cover-composition" id="toc-land-cover-composition" class="nav-link" data-scroll-target="#land-cover-composition">Land cover composition</a></li>
   </ul></li>
-  <li><a href="#what-the-numbers-mean-and-dont" id="toc-what-the-numbers-mean-and-dont" class="nav-link" data-scroll-target="#what-the-numbers-mean-and-dont">What the numbers mean (and don’t)</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a>
+  <li><a href="#what-the-numbers-mean" id="toc-what-the-numbers-mean" class="nav-link" data-scroll-target="#what-the-numbers-mean">What the numbers mean</a></li>
+  <li><a href="#reflection" id="toc-reflection" class="nav-link" data-scroll-target="#reflection">Reflection</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
   <ul class="collapse">
   <li><a href="#other-sources" id="toc-other-sources" class="nav-link" data-scroll-target="#other-sources">Other sources</a></li>
   </ul></li>
@@ -247,12 +248,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="about" class="level2">
 <h2 class="anchored" data-anchor-id="about">About</h2>
 <p>On January 7, 2025, powerful Santa Ana winds pushed two fires into some of Los Angeles County’s most densely populated foothills and canyons. The Palisades Fire started that morning above Pacific Palisades and burned 23,448 acres along the Santa Monica Mountains, destroying 6,837 structures. That evening, the Eaton Fire ignited in the San Gabriel foothills above Altadena and burned 14,021 acres, destroying 9,414 structures. Together, the two fires killed 31 people and rank among the most destructive wildfires in California history (County of Los Angeles, 2025).</p>
-<p>I worked on disaster resilience planning for the City of Malibu after the Palisades Fire, so I wanted to look at these fires from two angles that satellite data is good at:</p>
+<p>When the Palisades Fire broke out, I was working as an environmental sustainability analyst for the City of Malibu. The fire burned across the Santa Monica Mountains and down to the coast at Malibu’s eastern end, and in the months that followed, much of my work shifted to disaster resilience planning. In that work, two questions kept coming back: <em>where exactly did the fire burn,</em> and <em>what was on the ground before it did?</em> They sound simple, but the answers shape almost everything that comes after a fire, from debris cleanup to rebuilding to planning for the next one.</p>
+<p>This post is my attempt to answer those two questions myself, with Python and free satellite data:</p>
 <ol type="1">
 <li><strong>Where did the fires burn?</strong> False color composites of Landsat 8 imagery make burn scars stand out from healthy vegetation and city streets.</li>
 <li><strong>What was there before they burned?</strong> A 10 m global land cover map lets us tally how much of each fire perimeter was built area, rangeland, or trees.</li>
 </ol>
-<p>The two fires make a useful comparison: Palisades burned mostly through the steep wildlands of the Santa Monica Mountains, while Eaton tore into the neighborhoods of Altadena. The land cover statistics let us put numbers on that difference.</p>
+<p>Looking at both fires side by side is revealing. The Palisades Fire burned mostly through the steep wildlands of the Santa Monica Mountains, while the Eaton Fire tore into the neighborhoods of Altadena. The land cover statistics put numbers on that difference.</p>
 <section id="highlights" class="level3">
 <h3 class="anchored" data-anchor-id="highlights">Highlights</h3>
 <ul>
@@ -273,7 +275,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<div id="96eda09e" class="cell" data-execution_count="1">
+<div id="941e98a2" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
@@ -293,7 +295,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> planetary_computer</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="bcbd065e" class="cell" data-execution_count="2">
+<div id="e9e15fd6" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fire perimeters, dissolved so each fire is a single (multi)polygon</span></span>
@@ -318,8 +320,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="part-1-seeing-the-burn-scars-with-false-color-imagery">Part 1: Seeing the burn scars with false color imagery</h2>
 <section id="restoring-the-rasters-crs" class="level3">
 <h3 class="anchored" data-anchor-id="restoring-the-rasters-crs">Restoring the raster’s CRS</h3>
+<p>After a fire, one of the first things everyone wants is a clear picture of its footprint. Perimeter maps outline the edge of a fire, but they don’t show what happened inside it. Satellite imagery can, if we choose the right bands. Before we can make that image, though, the Landsat data needs a small repair.</p>
 <p>The Landsat scene loads as an <code>xarray.Dataset</code> with two dimensions (<code>y</code>: 1,418 and <code>x</code>: 2,742 pixels) and one variable per band. Its <code>x</code> and <code>y</code> coordinates look like projected coordinates in meters, but <code>rioxarray</code> doesn’t recognize any CRS: <code>landsat.rio.crs</code> returns <code>None</code>. The CRS wasn’t lost entirely, though. It’s stored as well-known text (WKT) in the <code>crs_wkt</code> attribute of the <code>spatial_ref</code> variable, so we can write it back:</p>
-<div id="42ee7439" class="cell" data-execution_count="3">
+<div id="18ddfb9c" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The CRS is stored as text in spatial_ref, so write it back to the dataset</span></span>
@@ -335,7 +338,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="true-color" class="level3">
 <h3 class="anchored" data-anchor-id="true-color">True color</h3>
 <p>A true color image maps the red, green, and blue bands to the red, green, and blue channels of the screen. The first attempt at plotting it raises a warning because some pixels in these bands are <code>NaN</code>, which <code>imshow</code> can’t draw. A quick check shows which bands are affected:</p>
-<div id="16a04737" class="cell" data-execution_count="4">
+<div id="54c0d841" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Which bands contain NaN values?</span></span>
@@ -346,7 +349,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Filling the <code>NaN</code> pixels with zero removes the warning without changing the rest of the image. I also use <code>robust=True</code>, which stretches the colors between the 2nd and 98th percentiles so a few very bright pixels, like clouds, don’t wash everything else out.</p>
-<div id="b94316e9" class="cell" data-execution_count="5">
+<div id="84c149ea" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">5.5</span>))</span>
@@ -371,7 +374,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="false-color" class="level3">
 <h3 class="anchored" data-anchor-id="false-color">False color</h3>
 <p>False color composites assign bands our eyes can’t see to visible colors. Here, shortwave infrared (<code>swir22</code>) is shown as red, near infrared (<code>nir08</code>) as green, and red as blue. Healthy plants reflect a lot of near infrared, so vegetation glows green. Burned ground and ash reflect more shortwave infrared and much less near infrared, so burn scars turn reddish brown (NASA Earth Observatory, 2014).</p>
-<div id="b3afb8d7" class="cell" data-execution_count="6">
+<div id="29da5108" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">5.5</span>))</span>
@@ -393,7 +396,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="mapping-the-fire-perimeters" class="level3">
 <h3 class="anchored" data-anchor-id="mapping-the-fire-perimeters">Mapping the fire perimeters</h3>
 <p>To confirm that those reddish patches are the fires, we can overlay the official perimeters. They come in a different CRS from the Landsat scene, so they need to be reprojected first.</p>
-<div id="4f389b63" class="cell" data-execution_count="7">
+<div id="680f56ac" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">6</span>))</span>
@@ -425,15 +428,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>The perimeters line up closely with the reddish brown burn scars, which shows how well this band combination isolates burned land. It also reveals what the perimeters alone can’t: inside each outline, patches of green remain where vegetation survived, and the edges of the scar are sharper in some places than others. In Altadena, the Eaton perimeter reaches well into the gray-green urban grid, a first hint that this fire burned through neighborhoods as well as wildland. The next part of the analysis measures that directly.</p>
+<p>The perimeters line up closely with the reddish brown burn scars, which shows how well this band combination isolates burned land. It also reveals what the perimeters alone can’t: inside each outline, patches of green remain where vegetation survived, and the edges of the scar are sharper in some places than others. In Altadena, the Eaton perimeter reaches well into the gray-green urban grid, a first hint that this fire burned through neighborhoods as well as wildland.</p>
+<p>From a planning perspective, an image like this does a lot of work. Anyone can look at it and see the scale of a fire, without needing to know anything about spectral bands. But it still can’t tell us <em>what</em> burned. The next part of the analysis answers that.</p>
 </section>
 </section>
 <section id="part-2-what-was-inside-the-fire-perimeters" class="level2">
 <h2 class="anchored" data-anchor-id="part-2-what-was-inside-the-fire-perimeters">Part 2: What was inside the fire perimeters?</h2>
+<p>A burned hillside of chaparral and a burned neighborhood call for very different responses: one raises concerns about erosion and debris flows in the next storm, the other raises concerns about displaced residents, hazardous debris, and rebuilding. To tell them apart, we need to know what covered the land before the fires. For that, I used a global land cover map and calculated how much of each perimeter fell into each land cover class.</p>
 <section id="finding-the-land-cover-map" class="level3">
 <h3 class="anchored" data-anchor-id="finding-the-land-cover-map">Finding the land cover map</h3>
 <p>The land cover data lives in the Microsoft Planetary Computer’s STAC catalog, so there’s nothing to download. We search the <code>io-lulc-annual-v02</code> collection with the bounding box of both fires, in latitude and longitude as the catalog expects.</p>
-<div id="57c61b31" class="cell" data-execution_count="8">
+<div id="51d29dd2" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bounding box covering both fires, in EPSG:4326 for the catalog search</span></span>
@@ -456,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>The item’s <code>data</code> asset is a cloud-optimized GeoTIFF of about 5 billion pixels. <code>rioxarray</code> opens it lazily, so only the pixels we clip out are actually read.</p>
-<div id="34a7fbeb" class="cell" data-execution_count="9">
+<div id="4e10e387" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Open the raster lazily and drop the length-1 band dimension</span></span>
@@ -477,7 +482,7 @@ No-data value: 0</code></pre>
 <section id="does-one-raster-cover-both-fires" class="level3">
 <h3 class="anchored" data-anchor-id="does-one-raster-cover-both-fires">Does one raster cover both fires?</h3>
 <p>Before clipping, it’s worth checking that this single tile covers both fires. The map below shows the raster’s footprint against California and the two perimeters.</p>
-<div id="1d16b69d" class="cell" data-execution_count="10">
+<div id="a193bd44" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>lulc_bbox <span class="op">=</span> gpd.GeoDataFrame(geometry<span class="op">=</span>[box(<span class="op">*</span>lulc.rio.bounds())], crs<span class="op">=</span>lulc.rio.crs)</span>
@@ -517,7 +522,7 @@ No-data value: 0</code></pre>
 <li><strong>Label</strong> the codes by merging with the <code>labels</code> data frame. Code 0 is No Data: these are the pixels outside the perimeter that <code>rio.clip()</code> masked, so they’re dropped.</li>
 <li><strong>Convert</strong> pixel counts to km² and to a percentage of all pixels inside the perimeter.</li>
 </ol>
-<div id="26a2c465" class="cell" data-execution_count="11">
+<div id="d71a78ba" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Area of one pixel in km² (10 m x 10 m = 100 m²)</span></span>
@@ -613,7 +618,7 @@ No-data value: 0</code></pre>
 </div>
 </div>
 </div>
-<div id="707330de" class="cell" data-execution_count="12">
+<div id="d92515f8" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Values used in the text below</span></span>
@@ -629,7 +634,7 @@ No-data value: 0</code></pre>
 <section id="checking-the-result" class="level3">
 <h3 class="anchored" data-anchor-id="checking-the-result">Checking the result</h3>
 <p>If the clipping worked, the total area of the land cover pixels should be very close to the area of the perimeter itself. Both are computed in the raster’s UTM CRS. (Calculating the perimeter area in Web Mercator, the CRS the Eaton file originally came in, would overestimate it by almost 50% at this latitude.)</p>
-<div id="45027016" class="cell" data-execution_count="13">
+<div id="9242cf68" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>area_check <span class="op">=</span> pd.DataFrame({</span>
@@ -677,7 +682,7 @@ No-data value: 0</code></pre>
 </section>
 <section id="land-cover-maps" class="level3">
 <h3 class="anchored" data-anchor-id="land-cover-maps">Land cover maps</h3>
-<div id="2fd6009f" class="cell" data-execution_count="14">
+<div id="4c3cbbe1" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">4.5</span>))</span>
@@ -711,7 +716,7 @@ No-data value: 0</code></pre>
 </section>
 <section id="land-cover-composition" class="level3">
 <h3 class="anchored" data-anchor-id="land-cover-composition">Land cover composition</h3>
-<div id="ab4f7fb4" class="cell" data-execution_count="15">
+<div id="6ff01da9" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>xmax <span class="op">=</span> <span class="bu">max</span>(classes[<span class="st">'percentage'</span>].<span class="bu">max</span>() <span class="cf">for</span> classes <span class="kw">in</span> results.values()) <span class="op">*</span> <span class="fl">1.2</span></span>
@@ -744,12 +749,12 @@ No-data value: 0</code></pre>
 <p>Rangeland is the largest class in both fires, covering 49% of the Palisades perimeter and 49% of the Eaton perimeter. The two fires split apart on the next classes: built area makes up 22.9% of the Eaton perimeter but only 20.8% of the Palisades perimeter, while trees cover 29.9% of Palisades and 27.4% of Eaton.</p>
 </section>
 </section>
-<section id="what-the-numbers-mean-and-dont" class="level2">
-<h2 class="anchored" data-anchor-id="what-the-numbers-mean-and-dont">What the numbers mean (and don’t)</h2>
-<p><strong>Eaton burned deep into a community.</strong> Almost a quarter of the Eaton perimeter was built area. That means the fire wasn’t confined to the wildland of the San Gabriel foothills: it burned through the wildland-urban interface and into the dense neighborhoods of Altadena. That matches the destruction figures. Eaton burned a smaller area than Palisades but destroyed more structures (9,414 vs.&nbsp;6,837).</p>
-<p><strong>The map is from 2023, the fires from 2025.</strong> The 2023 map is the closest year available, and land cover in established neighborhoods and mountain wildland doesn’t change much in two years, so it’s a reasonable picture of pre-fire conditions. Still, some things could have changed: new construction or demolition, vegetation clearing for fuel management, smaller fires between 2023 and 2025, and seasonal or drought-driven changes in vegetation. The model itself also makes errors, especially where classes mix within a 10 m pixel, like trees over rooftops in older neighborhoods.</p>
-<p><strong>“Rangeland” hides important differences.</strong> In this 9-class version of the map, Impact Observatory merged the former <em>grass</em> and <em>scrub/shrub</em> classes into a single rangeland class. It covers open grasses, meadows, parks, lawns, golf courses, and pastures, as well as scattered shrubs on exposed soil or rock. In the Santa Monica and San Gabriel Mountains, much of this is likely chaparral and coastal sage scrub, which burn very differently from grass: shrubs carry much more fuel, burn hotter and longer, and recover over years rather than a single season. A manicured park and a slope of dense chaparral land in the same class, so this map can’t tell us how much fuel was actually there.</p>
-<p><strong>Land cover is not burn severity or damage.</strong> These statistics describe what was inside the perimeters, not what burned or how badly. To know that, we’d need other data:</p>
+<section id="what-the-numbers-mean" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-numbers-mean">What the numbers mean</h2>
+<p><strong>Eaton burned deep into a community.</strong> Almost a quarter of the Eaton perimeter was built area. The fire didn’t stay in the wildland of the San Gabriel foothills: it burned through the wildland-urban interface and into the dense neighborhoods of Altadena. The destruction figures reflect that. Eaton burned a smaller area than Palisades but destroyed more structures (9,414 vs.&nbsp;6,837). The Palisades perimeter was mostly open hillsides, but its built area sits right where people live: in Pacific Palisades and along the Malibu coast. In resilience planning, a small percentage of built area can still mean thousands of homes, so I read these percentages alongside the structure counts, never instead of them.</p>
+<p><strong>The map is from 2023, the fires from 2025.</strong> One of the first things I learned to check in city work is the date on a dataset, and this one matters. The land cover map is from 2023, while the fires burned in January 2025. For established neighborhoods and mountain wildland, two years is short, so the map is a reasonable picture of pre-fire conditions. Still, a lot can change in that time: new homes or demolitions, vegetation cleared for fuel management, smaller fires in between, and plants drying out or growing back with drought and wet years. The map is also a model output, and it makes mistakes where classes mix within a 10 m pixel, like tree canopy over rooftops in older neighborhoods.</p>
+<p><strong>“Rangeland” hides important differences.</strong> IIn this 9-class version of the map, Impact Observatory merged the former <em>grass</em> and <em>scrub/shrub</em> classes into a single rangeland class. It covers open grasses, meadows, parks, lawns, golf courses, and pastures, as well as scattered shrubs on exposed soil or rock. In the Santa Monica and San Gabriel Mountains, much of this is likely chaparral and coastal sage scrub, which behave very differently from grass. Shrubs carry much more fuel, burn hotter and longer, and take years to recover rather than one season. After a fire, the type of vegetation that burned also affects how unstable a slope becomes in the next big storm. A manicured park and a slope of dense chaparral land in the same class, so this map can’t tell us how much fuel was there or how risky a hillside is now.</p>
+<p><strong>Land cover is not burn severity or damage.</strong> These statistics describe what was inside the perimeters, not what burned or how badly. In recovery work, those are the questions people need answered, and they take other data:</p>
 <ul>
 <li><strong>Burn severity:</strong> differenced Normalized Burn Ratio (dNBR) from pre- and post-fire Landsat or Sentinel-2 imagery, using the same near infrared and shortwave infrared bands as the false color image in Part 1, or published severity products like USGS Burned Area Reflectance Classification (BARC) maps.</li>
 <li><strong>Building damage:</strong> CAL FIRE Damage Inspection (DINS) data, which records the damage level of each inspected structure, combined with building footprints and parcel data.</li>
@@ -757,8 +762,14 @@ No-data value: 0</code></pre>
 </ul>
 <p>Pairing these with the false color image and land cover statistics would move the analysis from <em>where</em> the fires burned toward <em>what was lost and who was affected</em>.</p>
 </section>
-<section id="references" class="level2">
-<h2 class="anchored" data-anchor-id="references">References</h2>
+<section id="reflection" class="level2">
+<h2 class="anchored" data-anchor-id="reflection">Reflection</h2>
+<p>It’s easy to forget, while writing code, what these pixels represent. Every red square of built area in the Eaton perimeter was part of someone’s home, school, or business in Altadena. Every patch of burned hillside above Pacific Palisades and Malibu was a view, a trail, or a backyard that someone loved. Behind the 16,251 structures destroyed are families who lost the places that held their lives, and behind the 31 deaths are people whose absence is still felt by their communities.</p>
+<p>Working on disaster resilience planning at the City of Malibu taught me that the hardest parts of recovery happen outside the data: in families deciding whether and how to rebuild, in the patience a long recovery takes, and in how much neighbors lean on each other along the way. Maps and numbers can’t capture that, but they can help. Clear, careful data can show where help is needed most, make sure the hardest-hit communities aren’t overlooked, and support decisions that make the next fire less devastating.</p>
+<p>Building this analysis from raw data also reminded me how many choices sit behind every number: which year of land cover to use, how to clip a raster, which CRS to measure area in, and what a class like “rangeland” really includes. Those choices are easy to miss on a finished map, and they matter, because real decisions about real places are made from them. Pairing this work with burn severity, damage, and community data would move it from <em>where</em> the fires burned toward <em>what was lost and who was affected</em>. That’s where the work of recovery starts, and where data can do the most good when it is used with care for the people behind it.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
 <p>County of Los Angeles. (2025). <em>Palisades and Eaton dissolved fire perimeters (2025)</em> [Data set]. Los Angeles County GIS Data Portal. <a href="https://data.lacounty.gov/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about" class="uri">https://data.lacounty.gov/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about</a></p>
 <p>Impact Observatory, Microsoft, &amp; Esri. (2023). <em>10m Annual Land Use Land Cover (9-class)</em> (Version 2) [Data set]. Microsoft Planetary Computer. <a href="https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02" class="uri">https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02</a></p>
 <p>U.S. Census Bureau. (2016). <em>TIGER/Line shapefiles: States</em> [Data set]. <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2016.html" class="uri">https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2016.html</a></p>
