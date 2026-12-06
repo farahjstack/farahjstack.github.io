@@ -10,7 +10,9 @@ format:
   html:
     toc: true
     code-overflow: wrap
+    code-fold: false
 execute:
+  echo: true
   warning: false
   message: false
   freeze: auto
@@ -57,7 +59,6 @@ Looking at both fires side by side is revealing. The Palisades Fire burned mostl
 ## Setup
 
 ```{python}
-#| code-fold: true
 import os
 
 import numpy as np
@@ -76,7 +77,6 @@ import planetary_computer
 ```
 
 ```{python}
-#| code-fold: true
 # Fire perimeters, dissolved so each fire is a single (multi)polygon
 eaton = gpd.read_file(os.path.join('data', 'Eaton_Perimeter_20250121.shp')).dissolve()
 
@@ -116,7 +116,6 @@ Now the dataset is a proper geospatial raster again, and we can reproject the fi
 A true color image maps the red, green, and blue bands to the red, green, and blue channels of the screen. The first attempt at plotting it raises a warning because some pixels in these bands are `NaN`, which `imshow` can't draw. A quick check shows which bands are affected:
 
 ```{python}
-#| code-fold: true
 # Which bands contain NaN values?
 {band: bool(landsat[band].isnull().any()) for band in ['red', 'green', 'blue']}
 ```
@@ -124,7 +123,6 @@ A true color image maps the red, green, and blue bands to the red, green, and bl
 Filling the `NaN` pixels with zero removes the warning without changing the rest of the image. I also use `robust=True`, which stretches the colors between the 2nd and 98th percentiles so a few very bright pixels, like clouds, don't wash everything else out.
 
 ```{python}
-#| code-fold: true
 fig, ax = plt.subplots(figsize=(10, 5.5))
 (landsat[['red', 'green', 'blue']]
     .fillna(0)              # NaN pixels can't be drawn; plot them as black
@@ -142,7 +140,6 @@ In true color, the scene looks like what we'd see from a plane: the gray grid of
 False color composites assign bands our eyes can't see to visible colors. Here, shortwave infrared (`swir22`) is shown as red, near infrared (`nir08`) as green, and red as blue. Healthy plants reflect a lot of near infrared, so vegetation glows green. Burned ground and ash reflect more shortwave infrared and much less near infrared, so burn scars turn reddish brown (NASA Earth Observatory, 2014).
 
 ```{python}
-#| code-fold: true
 fig, ax = plt.subplots(figsize=(10, 5.5))
 landsat[['swir22', 'nir08', 'red']].to_dataarray().plot.imshow(ax=ax, robust=True)
 ax.set_title('False color image (SWIR / NIR / red), February 23, 2025')
@@ -157,7 +154,6 @@ The difference is striking. The two burn scars pop out as reddish brown patches:
 To confirm that those reddish patches are the fires, we can overlay the official perimeters. They come in a different CRS from the Landsat scene, so they need to be reprojected first.
 
 ```{python}
-#| code-fold: true
 fig, ax = plt.subplots(figsize=(11, 6))
 
 # False color base image
@@ -193,7 +189,6 @@ A burned hillside of chaparral and a burned neighborhood call for very different
 The land cover data lives in the Microsoft Planetary Computer's STAC catalog, so there's nothing to download. We search the `io-lulc-annual-v02` collection with the bounding box of both fires, in latitude and longitude as the catalog expects.
 
 ```{python}
-#| code-fold: true
 # Bounding box covering both fires, in EPSG:4326 for the catalog search
 fires_bbox = list(pd.concat([eaton, palisades]).to_crs('epsg:4326').total_bounds)
 
@@ -213,7 +208,6 @@ item.id
 The item's `data` asset is a cloud-optimized GeoTIFF of about 5 billion pixels. `rioxarray` opens it lazily, so only the pixels we clip out are actually read.
 
 ```{python}
-#| code-fold: true
 # Open the raster lazily and drop the length-1 band dimension
 lulc = rioxarray.open_rasterio(item.assets['data'].href).squeeze('band', drop=True)
 
@@ -229,7 +223,6 @@ The raster uses a projected CRS (WGS 84 / UTM zone 11N) with 10 m pixels, so eac
 Before clipping, it's worth checking that this single tile covers both fires. The map below shows the raster's footprint against California and the two perimeters.
 
 ```{python}
-#| code-fold: true
 lulc_bbox = gpd.GeoDataFrame(geometry=[box(*lulc.rio.bounds())], crs=lulc.rio.crs)
 
 fig, ax = plt.subplots(figsize=(5, 6))
@@ -258,7 +251,6 @@ The analysis is the same for each fire, so I wrapped it in a function:
 4. **Convert** pixel counts to km² and to a percentage of all pixels inside the perimeter.
 
 ```{python}
-#| code-fold: true
 # Area of one pixel in km² (10 m x 10 m = 100 m²)
 pixel_area_km2 = abs(np.prod(lulc.rio.resolution())) / 1000**2
 
@@ -292,7 +284,6 @@ results['Eaton'][['class_label', 'n_pixels', 'area_km2', 'percentage']].round(2)
 
 
 ```{python}
-#| code-fold: true
 # Values used in the text below
 def pct(fire, cls):
     df = results[fire].set_index('class_label')
@@ -308,7 +299,6 @@ Within the Eaton perimeter, **`{python} f"{eaton_built_km2:.1f}"` km²** was cla
 If the clipping worked, the total area of the land cover pixels should be very close to the area of the perimeter itself. Both are computed in the raster's UTM CRS. (Calculating the perimeter area in Web Mercator, the CRS the Eaton file originally came in, would overestimate it by almost 50% at this latitude.)
 
 ```{python}
-#| code-fold: true
 area_check = pd.DataFrame({
     'perimeter_km2': [fire.to_crs(lulc.rio.crs).area.sum() / 1000**2
                       for fire in perimeters.values()],
@@ -324,7 +314,6 @@ For both fires, the two areas agree closely. The small difference that remains c
 ### Land cover maps
 
 ```{python}
-#| code-fold: true
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
 
 for ax, (name, clip) in zip(axes, clips.items()):
@@ -350,7 +339,6 @@ The maps show the contrast between the two fires. The Palisades perimeter is mos
 ### Land cover composition
 
 ```{python}
-#| code-fold: true
 xmax = max(classes['percentage'].max() for classes in results.values()) * 1.2
 
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
