@@ -23,7 +23,7 @@ execute:
 
 ### The Question
 
-Most of the seafood on American plates is caught or farmed in other countries and shipped across oceans to get here. At the same time, the United States controls one of the largest stretches of ocean in the world. That raises a simple question: if we wanted to grow more of our own seafood, where could we actually do it?
+Most of the seafood on American plates is caught or farmed in other countries and shipped across oceans to get here. At the same time, the United States controls one of the largest stretches of ocean in the world through its Exclsuive Economic Zone (EEZ), the waters extending 200 nautical miles from its coastline. That raises a simple question: if we wanted to grow more of our own seafood, where could we actually do it?
 
 Marine aquaculture, the farming of fish, shellfish, and seaweed in the ocean, is one answer. But not every patch of water will work. Each species needs a particular range of temperatures and depths to survive, so the real question is where those conditions overlap.
 
@@ -334,9 +334,6 @@ fmt <- function(x) format(round(x), big.mark = ",")
 
 
 ### Where are the suitable pixels?
-
-Before summarizing by EEZ, it helps to see where suitable habitat actually falls. For both species it is a thin band hugging the coast, because the depth limits (70 m and 180 m) restrict farming to the continental shelf. The scallop band is wider because its depth limit is more than twice as deep.
-
 ```{r}
 #| label: fig-cells
 #| fig-cap: "Pixels meeting both the temperature and depth requirements inside West Coast EEZs, for oysters (left) and Pacific calico scallops (right)."
@@ -361,6 +358,8 @@ tmap_arrange(
   ncol = 2
 )
 ```
+
+Before summarizing by EEZ, it helps to see where suitable habitat actually falls. For both species it is a thin band hugging the coast, because the depth limits (70 m and 180 m) restrict farming to the continental shelf. The scallop band is wider because its depth limit is more than twice as deep.
 
 ### Suitable area by EEZ
 
@@ -387,6 +386,13 @@ suitable_aquaculture(sst_min = 11, sst_max = 30, depth_min = 0, depth_max = 70,
 suitable_aquaculture(sst_min = 11, sst_max = 28.5, depth_min = 0, depth_max = 180,
                      species_name = "Pacific calico scallop", legend_max = shared_max)
 ```
+
+The figure above shows that every EEZ region gains suitable habitat for Pacific calico scallops compared with oysters, since scallops can grow down to 180 m instead of 70 m. Oregon changes the most: it is one of the least suitable regions for oysters (~1,500 km²) but the most suitable for scallops (~10,500 km²), probably because so much of its shelf lies between 70 and 180 m. Central California comes next (~9,000 km²), and Washington and Southern California follow (~7,500 km² each). Northern California is still last (~1,500 km²), which reflects its narrow, steep shelf and cold upwelling waters.
+
+These results should be read with some caution. The totals aren't adjusted for region size, so larger EEZ regions may rank higher simply because they cover more ocean. The model also counts each cell as either suitable or not, based on annual mean SST and depth alone, and leaves out winter temperature minimums, substrate, oxygen, and ocean acidification. That may explain why Oregon and Washington rank so highly for a species that naturally lives from Southern California southward. 
+
+Finally, suitable conditions don't make an area available for farming. Marine Protected Areas, shipping lanes, fishing grounds, and offshore wind lease areas such as Humboldt and Morro Bay all compete for this same ocean space, so the area that could actually be farmed is likely much smaller than the map suggests.
+
 
 ### Comparing the two species
 
