@@ -487,9 +487,9 @@ Lester, S. E., Gentry, R. R., Kappel, C. V., White, C., & Gaines, S. D. (2018). 
 
 NOAA Fisheries. (2022). *U.S. Aquaculture.* Retrieved November 26, 2026, from <https://www.fisheries.noaa.gov/national/aquaculture/us-aquaculture>
 
-NOAA Ocean Exploration. (2023). *What is the "EEZ"?* National Oceanic and Atmospheric Administration. Retrieved December 10, 2026, from https://oceanexplorer.noaa.gov/facts/useez.html
+NOAA Ocean Exploration. (2023). *What is the "EEZ"?* National Oceanic and Atmospheric Administration. Retrieved December 10, 2026, from <https://oceanexplorer.noaa.gov/facts/useez.html>
 
-United Nations. (1982). *United Nations Convention on the Law of the Sea*. https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf
+United Nations. (1982). *United Nations Convention on the Law of the Sea*. <https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf>
 
 U.S. Department of Agriculture, Economic Research Service (USDA ERS). (2024). *Aquaculture.* Retrieved November 26, 2026, from <https://www.ers.usda.gov/topics/animal-products/aquaculture>
 
