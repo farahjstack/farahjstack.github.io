@@ -21,7 +21,7 @@ jupyter: eds220-env
 
 ::: {.callout-note}
 ## Full analysis on GitHub
-This post walks through the key steps and results. The complete notebooks, with every data exploration step, are in my GitHub repository: <https://github.com/farahjstack/2025-LA-Fires-Analysis.git>
+This post walks through the key steps and results. The complete notebooks, with every data exploration step, are in my GitHub repository: <https://farahjstack.github.io/posts/2026-12-01-eaton-palisades-fire-analysis-blog/fire-index.html>
 :::
 
 ## About
