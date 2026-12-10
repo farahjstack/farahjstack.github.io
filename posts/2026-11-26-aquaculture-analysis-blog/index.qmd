@@ -23,9 +23,9 @@ execute:
 
 ### The Question
 
-Most of the seafood on American plates is caught or farmed in other countries and shipped across oceans to get here. At the same time, the United States controls one of the largest stretches of ocean in the world through its Exclsuive Economic Zone (EEZ), the waters extending 200 nautical miles from its coastline. That raises a simple question: if we wanted to grow more of our own seafood, where could we actually do it?
+Most of the seafood on American plates is caught or farmed in other countries and shipped across oceans to get here. The United States imports an estimated 70–85% of its seafood, and more than half of those imports are farmed abroad (NOAA Fisheries, 2022). At the same time, the United States has jurisdiction over one of the largest stretches of ocean in the world through its Exclusive Economic Zone (EEZ). Established under the 1982 United Nations Convention on the Law of the Sea, an EEZ is the band of ocean extending up to 200 nautical miles (about 230 miles) from a country's coast. The country doesn't own these waters outright, since other nations' ships can still pass through, but it has the exclusive right to manage the resources within them, from fisheries to energy to aquaculture. The U.S. EEZ covers more than 3.4 million square nautical miles of ocean (NOAA Ocean Exploration, 2023). That raises a simple question: if we wanted to grow more of our own seafood, where could we actually do it?
 
-Marine aquaculture, the farming of fish, shellfish, and seaweed in the ocean, is one answer. But not every patch of water will work. Each species needs a particular range of temperatures and depths to survive, so the real question is where those conditions overlap.
+Marine aquaculture, the farming of fish, shellfish, and seaweed in the ocean, is one answer. Shellfish are already the backbone of the industry in the United States: by value, more than 80% of U.S. marine aquaculture production is bivalves such as oysters, clams, and mussels (NOAA Fisheries, 2022). But not every patch of water will work. Each species needs a particular range of temperatures and depths to survive, so the real question is where those conditions overlap.
 
 This post asks a narrower, mappable version of that question:
 
@@ -486,6 +486,10 @@ Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M., & O'Keefe, M. (2011)
 Lester, S. E., Gentry, R. R., Kappel, C. V., White, C., & Gaines, S. D. (2018). Opinion: Offshore aquaculture in the United States: Untapped potential in need of smart policy. *Proceedings of the National Academy of Sciences, 115*(28), 7162–7165. <https://doi.org/10.1073/pnas.1808737115>
 
 NOAA Fisheries. (2022). *U.S. Aquaculture.* Retrieved November 26, 2026, from <https://www.fisheries.noaa.gov/national/aquaculture/us-aquaculture>
+
+NOAA Ocean Exploration. (2023). *What is the "EEZ"?* National Oceanic and Atmospheric Administration. Retrieved December 10, 2026, from https://oceanexplorer.noaa.gov/facts/useez.html
+
+United Nations. (1982). *United Nations Convention on the Law of the Sea*. https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf
 
 U.S. Department of Agriculture, Economic Research Service (USDA ERS). (2024). *Aquaculture.* Retrieved November 26, 2026, from <https://www.ers.usda.gov/topics/animal-products/aquaculture>
 
