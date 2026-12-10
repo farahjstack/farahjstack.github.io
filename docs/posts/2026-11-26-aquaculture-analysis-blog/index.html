@@ -243,7 +243,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="the-question" class="level3">
 <h3 class="anchored" data-anchor-id="the-question">The Question</h3>
-<p>Most of the seafood on American plates is caught or farmed in other countries and shipped across oceans to get here. At the same time, the United States controls one of the largest stretches of ocean in the world. That raises a simple question: if we wanted to grow more of our own seafood, where could we actually do it?</p>
+<p>Most of the seafood on American plates is caught or farmed in other countries and shipped across oceans to get here. At the same time, the United States controls one of the largest stretches of ocean in the world through its Exclsuive Economic Zone (EEZ), the waters extending 200 nautical miles from its coastline. That raises a simple question: if we wanted to grow more of our own seafood, where could we actually do it?</p>
 <p>Marine aquaculture, the farming of fish, shellfish, and seaweed in the ocean, is one answer. But not every patch of water will work. Each species needs a particular range of temperatures and depths to survive, so the real question is where those conditions overlap.</p>
 <p>This post asks a narrower, mappable version of that question:</p>
 <blockquote class="blockquote">
@@ -538,7 +538,6 @@ Figure&nbsp;1: Processed inputs: mean annual sea surface temperature, 2008–201
 </div>
 <section id="where-are-the-suitable-pixels" class="level3">
 <h3 class="anchored" data-anchor-id="where-are-the-suitable-pixels">Where are the suitable pixels?</h3>
-<p>Before summarizing by EEZ, it helps to see where suitable habitat actually falls. For both species it is a thin band hugging the coast, because the depth limits (70 m and 180 m) restrict farming to the continental shelf. The scallop band is wider because its depth limit is more than twice as deep.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Map suitable pixels</summary>
@@ -572,6 +571,7 @@ Figure&nbsp;2: Pixels meeting both the temperature and depth requirements inside
 </div>
 </div>
 </div>
+<p>Before summarizing by EEZ, it helps to see where suitable habitat actually falls. For both species it is a thin band hugging the coast, because the depth limits (70 m and 180 m) restrict farming to the continental shelf. The scallop band is wider because its depth limit is more than twice as deep.</p>
 </section>
 <section id="suitable-area-by-eez" class="level3">
 <h3 class="anchored" data-anchor-id="suitable-area-by-eez">Suitable area by EEZ</h3>
@@ -614,6 +614,9 @@ Figure&nbsp;4: Total suitable Pacific calico scallop habitat (km²) in each West
 </div>
 </div>
 </div>
+<p>The figure above shows that every EEZ region gains suitable habitat for Pacific calico scallops compared with oysters, since scallops can grow down to 180 m instead of 70 m. Oregon changes the most: it is one of the least suitable regions for oysters (~1,500 km²) but the most suitable for scallops (~10,500 km²), probably because so much of its shelf lies between 70 and 180 m. Central California comes next (~9,000 km²), and Washington and Southern California follow (~7,500 km² each). Northern California is still last (~1,500 km²), which reflects its narrow, steep shelf and cold upwelling waters.</p>
+<p>These results should be read with some caution. The totals aren’t adjusted for region size, so larger EEZ regions may rank higher simply because they cover more ocean. The model also counts each cell as either suitable or not, based on annual mean SST and depth alone, and leaves out winter temperature minimums, substrate, oxygen, and ocean acidification. That may explain why Oregon and Washington rank so highly for a species that naturally lives from Southern California southward.</p>
+<p>Finally, suitable conditions don’t make an area available for farming. Marine Protected Areas, shipping lanes, fishing grounds, and offshore wind lease areas such as Humboldt and Morro Bay all compete for this same ocean space, so the area that could actually be farmed is likely much smaller than the map suggests.</p>
 </section>
 <section id="comparing-the-two-species" class="level3">
 <h3 class="anchored" data-anchor-id="comparing-the-two-species">Comparing the two species</h3>
@@ -649,23 +652,23 @@ Table&nbsp;1
 </figcaption>
 <div aria-describedby="tbl-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="lvyeirmxnk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#lvyeirmxnk table {
+<div id="bvskmgignv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#bvskmgignv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#lvyeirmxnk thead, #lvyeirmxnk tbody, #lvyeirmxnk tfoot, #lvyeirmxnk tr, #lvyeirmxnk td, #lvyeirmxnk th {
+#bvskmgignv thead, #bvskmgignv tbody, #bvskmgignv tfoot, #bvskmgignv tr, #bvskmgignv td, #bvskmgignv th {
   border-style: none;
 }
 
-#lvyeirmxnk p {
+#bvskmgignv p {
   margin: 0;
   padding: 0;
 }
 
-#lvyeirmxnk .gt_table {
+#bvskmgignv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -691,12 +694,12 @@ Table&nbsp;1
   border-left-color: #D3D3D3;
 }
 
-#lvyeirmxnk .gt_caption {
+#bvskmgignv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#lvyeirmxnk .gt_title {
+#bvskmgignv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -708,7 +711,7 @@ Table&nbsp;1
   border-bottom-width: 0;
 }
 
-#lvyeirmxnk .gt_subtitle {
+#bvskmgignv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -720,7 +723,7 @@ Table&nbsp;1
   border-top-width: 0;
 }
 
-#lvyeirmxnk .gt_heading {
+#bvskmgignv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -732,13 +735,13 @@ Table&nbsp;1
   border-right-color: #D3D3D3;
 }
 
-#lvyeirmxnk .gt_bottom_border {
+#bvskmgignv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#lvyeirmxnk .gt_col_headings {
+#bvskmgignv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -753,7 +756,7 @@ Table&nbsp;1
   border-right-color: #D3D3D3;
 }
 
-#lvyeirmxnk .gt_col_heading {
+#bvskmgignv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -773,7 +776,7 @@ Table&nbsp;1
   overflow-x: hidden;
 }
 
-#lvyeirmxnk .gt_column_spanner_outer {
+#bvskmgignv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -785,15 +788,15 @@ Table&nbsp;1
   padding-right: 4px;
 }
 
-#lvyeirmxnk .gt_column_spanner_outer:first-child {
+#bvskmgignv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#lvyeirmxnk .gt_column_spanner_outer:last-child {
+#bvskmgignv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#lvyeirmxnk .gt_column_spanner {
+#bvskmgignv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -805,11 +808,11 @@ Table&nbsp;1
   width: 100%;
 }
 
-#lvyeirmxnk .gt_spanner_row {
+#bvskmgignv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#lvyeirmxnk .gt_group_heading {
+#bvskmgignv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -835,7 +838,7 @@ Table&nbsp;1
   text-align: left;
 }
 
-#lvyeirmxnk .gt_empty_group_heading {
+#bvskmgignv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -850,15 +853,15 @@ Table&nbsp;1
   vertical-align: middle;
 }
 
-#lvyeirmxnk .gt_from_md > :first-child {
+#bvskmgignv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#lvyeirmxnk .gt_from_md > :last-child {
+#bvskmgignv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#lvyeirmxnk .gt_row {
+#bvskmgignv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -877,7 +880,7 @@ Table&nbsp;1
   overflow-x: hidden;
 }
 
-#lvyeirmxnk .gt_stub {
+#bvskmgignv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -890,7 +893,7 @@ Table&nbsp;1
   padding-right: 5px;
 }
 
-#lvyeirmxnk .gt_stub_row_group {
+#bvskmgignv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -904,15 +907,15 @@ Table&nbsp;1
   vertical-align: top;
 }
 
-#lvyeirmxnk .gt_row_group_first td {
+#bvskmgignv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#lvyeirmxnk .gt_row_group_first th {
+#bvskmgignv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#lvyeirmxnk .gt_summary_row {
+#bvskmgignv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -922,16 +925,16 @@ Table&nbsp;1
   padding-right: 5px;
 }
 
-#lvyeirmxnk .gt_first_summary_row {
+#bvskmgignv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#lvyeirmxnk .gt_first_summary_row.thick {
+#bvskmgignv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#lvyeirmxnk .gt_last_summary_row {
+#bvskmgignv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -941,7 +944,7 @@ Table&nbsp;1
   border-bottom-color: #D3D3D3;
 }
 
-#lvyeirmxnk .gt_grand_summary_row {
+#bvskmgignv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -951,7 +954,7 @@ Table&nbsp;1
   padding-right: 5px;
 }
 
-#lvyeirmxnk .gt_first_grand_summary_row {
+#bvskmgignv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -961,7 +964,7 @@ Table&nbsp;1
   border-top-color: #D3D3D3;
 }
 
-#lvyeirmxnk .gt_last_grand_summary_row_top {
+#bvskmgignv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -971,11 +974,11 @@ Table&nbsp;1
   border-bottom-color: #D3D3D3;
 }
 
-#lvyeirmxnk .gt_striped {
+#bvskmgignv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#lvyeirmxnk .gt_table_body {
+#bvskmgignv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -984,7 +987,7 @@ Table&nbsp;1
   border-bottom-color: #D3D3D3;
 }
 
-#lvyeirmxnk .gt_footnotes {
+#bvskmgignv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -998,7 +1001,7 @@ Table&nbsp;1
   border-right-color: #D3D3D3;
 }
 
-#lvyeirmxnk .gt_footnote {
+#bvskmgignv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1007,7 +1010,7 @@ Table&nbsp;1
   padding-right: 5px;
 }
 
-#lvyeirmxnk .gt_sourcenotes {
+#bvskmgignv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1021,7 +1024,7 @@ Table&nbsp;1
   border-right-color: #D3D3D3;
 }
 
-#lvyeirmxnk .gt_sourcenote {
+#bvskmgignv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1029,72 +1032,72 @@ Table&nbsp;1
   padding-right: 5px;
 }
 
-#lvyeirmxnk .gt_left {
+#bvskmgignv .gt_left {
   text-align: left;
 }
 
-#lvyeirmxnk .gt_center {
+#bvskmgignv .gt_center {
   text-align: center;
 }
 
-#lvyeirmxnk .gt_right {
+#bvskmgignv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#lvyeirmxnk .gt_font_normal {
+#bvskmgignv .gt_font_normal {
   font-weight: normal;
 }
 
-#lvyeirmxnk .gt_font_bold {
+#bvskmgignv .gt_font_bold {
   font-weight: bold;
 }
 
-#lvyeirmxnk .gt_font_italic {
+#bvskmgignv .gt_font_italic {
   font-style: italic;
 }
 
-#lvyeirmxnk .gt_super {
+#bvskmgignv .gt_super {
   font-size: 65%;
 }
 
-#lvyeirmxnk .gt_footnote_marks {
+#bvskmgignv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#lvyeirmxnk .gt_asterisk {
+#bvskmgignv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#lvyeirmxnk .gt_indent_1 {
+#bvskmgignv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#lvyeirmxnk .gt_indent_2 {
+#bvskmgignv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#lvyeirmxnk .gt_indent_3 {
+#bvskmgignv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#lvyeirmxnk .gt_indent_4 {
+#bvskmgignv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#lvyeirmxnk .gt_indent_5 {
+#bvskmgignv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#lvyeirmxnk .katex-display {
+#bvskmgignv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#lvyeirmxnk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#bvskmgignv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
