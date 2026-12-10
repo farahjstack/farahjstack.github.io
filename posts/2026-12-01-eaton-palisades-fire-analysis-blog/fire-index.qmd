@@ -21,12 +21,12 @@ jupyter: eds220-env
 
 ::: {.callout-note}
 ## Full analysis on GitHub
-This post walks through the key steps and results. The complete notebooks, with every data exploration step, are in my GitHub repository: <https://github.com/farahjstack/eds220-hwk4>
+This post walks through the key steps and results. The complete notebooks, with every data exploration step, are in my GitHub repository: <https://github.com/farahjstack/2025-LA-Fires-Analysis.git>
 :::
 
 ## About
 
-On January 7, 2025, powerful Santa Ana winds pushed two fires into some of Los Angeles County's most densely populated foothills and canyons. The Palisades Fire started that morning above Pacific Palisades and burned 23,448 acres along the Santa Monica Mountains, destroying 6,837 structures. That evening, the Eaton Fire ignited in the San Gabriel foothills above Altadena and burned 14,021 acres, destroying 9,414 structures. Together, the two fires killed 31 people and rank among the most destructive wildfires in California history (County of Los Angeles, 2025).
+On January 7, 2025, powerful Santa Ana winds pushed two fires into some of Los Angeles County's most densely populated foothills and canyons. According to the County of Los Angeles, the Palisades Fire started that morning above Pacific Palisades and burned 23,448 acres along the Santa Monica Mountains, destroying 6,837 structures. That evening, the Eaton Fire ignited in the San Gabriel foothills above Altadena and burned 14,021 acres, destroying 9,414 structures. Together, the two fires killed 31 people and rank among the most destructive wildfires in California history (County of Los Angeles, 2025).
 
 When the Palisades Fire broke out, I was working as an environmental sustainability analyst for the City of Malibu. The fire burned across the Santa Monica Mountains and down to the coast at Malibu's eastern end, and in the months that followed, much of my work shifted to disaster resilience planning. In that work, two questions kept coming back: *where exactly did the fire burn,* and *what was on the ground before it did?* They sound simple, but the answers shape almost everything that comes after a fire, from debris cleanup to rebuilding to planning for the next one.
 
@@ -78,10 +78,11 @@ import planetary_computer
 
 ```{python}
 # Fire perimeters, dissolved so each fire is a single (multi)polygon
-eaton = gpd.read_file(os.path.join('data', 'Eaton_Perimeter_20250121.shp')).dissolve()
+eaton = gpd.read_file(os.path.join('data',
+                                   'Eaton_Perimeter_20250121.shp')).dissolve()
 
-palisades = gpd.read_file(os.path.join('data', 'Palisades_Perimieter_20250121.shp')).dissolve()
-
+palisades = gpd.read_file(os.path.join('data',
+                                       'Palisades_Perimieter_20250121.shp')).dissolve()
 perimeters = {'Palisades': palisades, 'Eaton': eaton}
 
 # California state boundary (context map only)
